@@ -54,11 +54,6 @@
             "type": "command",
             "command": "$HOME/.claude/hooks/set-claude-running.sh off",
             "async": true
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/caffeinate-while-thinking.sh off",
-            "async": true
           }
         ]
       },
@@ -79,11 +74,6 @@
             "type": "command",
             "command": "$HOME/.claude/hooks/set-claude-running.sh on",
             "async": true
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/caffeinate-while-thinking.sh on",
-            "async": true
           }
         ]
       },
@@ -103,11 +93,6 @@
           {
             "type": "command",
             "command": "$HOME/.claude/hooks/set-claude-running.sh off",
-            "async": true
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/caffeinate-while-thinking.sh off",
             "async": true
           },
           {
@@ -134,11 +119,6 @@
           {
             "type": "command",
             "command": "$HOME/.claude/hooks/set-claude-running.sh off",
-            "async": true
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/caffeinate-while-thinking.sh off",
             "async": true
           },
           {

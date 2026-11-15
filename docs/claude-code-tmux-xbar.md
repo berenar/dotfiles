@@ -29,10 +29,6 @@ and there is no daemon — every consumer just reads tmux window flags on demand
 | `window_bell_flag` | Waiting for input — window is **not** the current one | native tmux bell from `flag-tmux-window.sh` | tmux itself, automatically, when the window is viewed |
 | `@claude_waiting_unfocused` | Waiting for input — window **is** current + attached, but kitty isn't frontmost | `flag-tmux-window.sh` | next `UserPromptSubmit`; **or** the moment the window comes into view — `tmux-clear-claude-alert` (wired to `session-window-changed` / `client-session-changed` / `client-attached`) for in-tmux navigation, plus the `pane-focus-in` hook for kitty regaining macOS focus |
 
-A fourth per-window option, `@claude_caffeinate`, exists in the same family (set
-via the same `helpers.sh` `set_window_activity_flag`) but belongs to a separate
-subsystem — keeping the Mac awake while Claude thinks — and is out of scope here.
-
 Why two different "waiting" flags? tmux **refuses to raise the bell flag for a
 client's own current window** (verified: even a raw `\a` written to the pane tty
 is dropped). So when the just-finished session happens to be the window you're
@@ -54,14 +50,6 @@ synchronously and blocks on `afplay`).
 | `Stop` | `set-claude-running.sh off` + `flag-tmux-window.sh` | clear `@claude_running`; raise the waiting alert |
 | `Notification` (`permission_prompt\|idle_prompt\|elicitation_dialog`) | `set-claude-running.sh off` + `flag-tmux-window.sh` (+ `play-sound-if-unfocused.sh`) | same as Stop, plus a sound if kitty isn't frontmost |
 | `SessionStart` (`startup`) | `set-claude-running.sh off` | clear stale state |
-
-The table lists only the monitoring-relevant scripts. Two more hooks fire on the
-same events but are out of scope for this doc:
-
-- `caffeinate-while-thinking.sh` — `on` (UserPromptSubmit) / `off` (Stop,
-  Notification, SessionStart), same cadence as `set-claude-running.sh`. Keeps the
-  Mac awake while Claude thinks via a `@claude_caffeinate` window option
-  reconciled across sessions.
 
 No hook names the window. Claude Code generates a session title and sets it as
 the terminal title, which tmux stores in `pane_title`. `automatic-rename-format`
@@ -261,7 +249,6 @@ dotfiles/claude/.claude/
     set-claude-running.sh           @claude_running on/off; clears @claude_waiting_unfocused on "on"
     flag-tmux-window.sh             raises the waiting alert (bell or @claude_waiting_unfocused)
     play-sound-if-unfocused.sh      plays a sound on Notification when kitty isn't frontmost (sync, not async)
-    caffeinate-while-thinking.sh    keeps the Mac awake while thinking (@claude_caffeinate; out of scope)
 
 dotfiles/tmux/
   .tmux.conf                        focus-events, alert-clear hooks, keybinds (M/G), status bar
