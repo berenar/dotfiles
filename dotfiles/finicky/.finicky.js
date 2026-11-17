@@ -26,6 +26,22 @@ export default {
       browser: { name: "Google Chrome", profile: "Profile 4" },
     },
     {
+      match: [
+        /(^|\.)kartenmacherei\.(de|atlassian\.net|pagerduty\.com)$/,
+        /(^|\.)celebrate\.company$/,
+        "celebrate.awsapps.com/*",
+        /\.grafana-workspace\.eu-central-1\.amazonaws\.com$/,
+        /(^|\.)amplitude\.com$/,
+        /(^|\.)swarmia\.com$/,
+        /(^|\.)rosemood\.fr$/,
+        (url) => url.host === "linear.app" && /^\/celebrate(\/|$)/.test(url.pathname),
+        (url) => url.host === "github.com" && /^\/kartenmacherei(\/|$)/i.test(url.pathname),
+      ].map((pattern) =>
+        pattern instanceof RegExp ? (url) => pattern.test(url.host) : pattern,
+      ),
+      browser: { name: "Google Chrome", profile: "Profile 5" },
+    },
+    {
       match: /^https?:\/\/meet\.google\.com\//,
       browser: (url) => ({
         name: "Google Chrome",
