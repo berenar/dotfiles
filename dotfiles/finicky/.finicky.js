@@ -1,9 +1,12 @@
 export default {
-  defaultBrowser: "Safari",
+  defaultBrowser: {
+    name: "Google Chrome",
+    profile: "Profile 3",
+  },
   handlers: [
     {
       match: /^https?:\/\/accounts\.google\.com\/o\/oauth2/,
-      browser: "Safari",
+      browser: "Google Chrome",
     },
     {
       match: /^https?:\/\/meet\.google\.com\//,
