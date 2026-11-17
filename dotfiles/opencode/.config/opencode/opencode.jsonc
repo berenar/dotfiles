@@ -90,11 +90,6 @@
         "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_PERSONAL_ACCESS_TOKEN}",
       },
     },
-    "playwright": {
-      "enabled": false, // using chrome-devtools-mcp instead
-      "type": "local",
-      "command": ["npx", "@playwright/mcp@latest"],
-    },
     "notion": {
       "enabled": false,
       "type": "remote",
