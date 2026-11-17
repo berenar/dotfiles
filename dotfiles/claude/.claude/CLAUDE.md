@@ -3,4 +3,5 @@
 @~/.agents/instructions/build-mode.md
 @~/.agents/instructions/coding-preferences.md
 @~/.agents/instructions/tooling-preferences.md
+@~/.agents/instructions/browser.md
 @~/.agents/instructions/clean-code.md
