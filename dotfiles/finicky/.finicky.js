@@ -9,6 +9,23 @@ export default {
       browser: "Google Chrome",
     },
     {
+      match: [
+        /(^|\.)mvst\.(co|dev)$/,
+        /(^|\.)clients-mvst\.co$/,
+        "mvst.awsapps.com/*",
+        "mvst-jf.sentry.io/*",
+        /(^|\.)freework\.com$/,
+        /(^|\.)factorialhr\.com$/,
+        /(^|\.)loom\.com$/,
+        /(^|\.)storyblok\.com$/,
+        (url) => url.host === "linear.app" && /^\/mvst(\/|$)/.test(url.pathname),
+        (url) => url.host === "github.com" && /^\/mvstgmbh(\/|$)/i.test(url.pathname),
+      ].map((pattern) =>
+        pattern instanceof RegExp ? (url) => pattern.test(url.host) : pattern,
+      ),
+      browser: { name: "Google Chrome", profile: "Profile 4" },
+    },
+    {
       match: /^https?:\/\/meet\.google\.com\//,
       browser: (url) => ({
         name: "Google Chrome",
