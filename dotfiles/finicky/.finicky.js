@@ -34,6 +34,7 @@ export default {
         /(^|\.)amplitude\.com$/,
         /(^|\.)swarmia\.com$/,
         /(^|\.)rosemood\.fr$/,
+        /^meet\.google\.com$/,
         (url) => url.host === "linear.app" && /^\/celebrate(\/|$)/.test(url.pathname),
         (url) => url.host === "github.com" && /^\/kartenmacherei(\/|$)/i.test(url.pathname),
       ].map((pattern) =>
@@ -44,17 +45,6 @@ export default {
     {
       match: (url) => /(^|\.)aws\.amazon\.com$/.test(url.host),
       browser: "Google Chrome",
-    },
-    {
-      match: /^https?:\/\/meet\.google\.com\//,
-      browser: (url) => ({
-        name: "Google Chrome",
-        profile: "Profile 2",
-        args: [
-          "--app-id=kjgfgldnnfoeklkmfkjfagphfepbbdan",
-          `--app-launch-url-for-shortcuts-menu-item=${url.toString()}`,
-        ],
-      }),
     },
     {
       match: /^https?:\/\/(localhost|127\.0\.0\.1)([:/]|$)/,
