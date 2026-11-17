@@ -42,6 +42,10 @@ export default {
       browser: { name: "Google Chrome", profile: "Profile 5" },
     },
     {
+      match: (url) => /(^|\.)aws\.amazon\.com$/.test(url.host),
+      browser: "Google Chrome",
+    },
+    {
       match: /^https?:\/\/meet\.google\.com\//,
       browser: (url) => ({
         name: "Google Chrome",
