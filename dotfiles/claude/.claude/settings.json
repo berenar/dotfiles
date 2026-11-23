@@ -349,6 +349,7 @@
   "verbose": true,
   "preferredNotifChannel": "auto",
   "autoCompactEnabled": true,
+  "autoCompactWindow": 300000,
   "switchModelsOnFlag": true,
   "autoContinueAtUsageLimit": true,
   "remoteControlAtStartup": false,
