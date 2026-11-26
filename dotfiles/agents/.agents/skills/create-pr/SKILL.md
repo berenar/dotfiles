@@ -47,6 +47,7 @@ PR template (if any):
    )"
    ```
 8. If the branch has no upstream, push with `-u` first under the confirmation from step 6.
+   If the user asked for a stacked PR, pass `--base <lower PR's branch>` to `gh pr create`. After it's created, link the stack as described in "Stacked PRs" in the global tooling preferences (`~/.agents/instructions/tooling-preferences.md`).
 9. After the PR is created, open it in the browser with `gh pr view --web` and record the PR URL.
 10. Watch the checks for the PR's current head commit in the background. Never run a blocking watch in the foreground (`gh pr checks --watch`, `sleep` loops): it blocks the session until CI ends.
     - Claude Code: start the `Monitor` tool with `timeout_ms: 1800000` and the script below. Each output line is a notification. Report the PR URL and end the turn; the notifications wake you up.
