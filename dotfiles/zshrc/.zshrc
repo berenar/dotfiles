@@ -10,6 +10,7 @@ export VISUAL="nvim"
 # Android Studio
 export ANDROID_HOME=~/Library/Android/sdk
 export ANDROID_SDK_ROOT=$HOME/Library/Android/sdk
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 
 ################################### PATH EXPORTS ###################################
 
@@ -18,6 +19,7 @@ export PATH=$PATH:$ANDROID_HOME/emulator
 export PATH=$PATH:$ANDROID_HOME/tools
 export PATH=$PATH:$ANDROID_HOME/tools/bin
 export PATH=$PATH:$ANDROID_HOME/platform-tools
+export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
 export PATH=$PATH:$ANDROID_SDK_ROOT/emulator
 export PATH=$PATH:$ANDROID_SDK_ROOT/platform-tools
 export PATH="$PATH:/Users/berenar/development/flutter/bin"
