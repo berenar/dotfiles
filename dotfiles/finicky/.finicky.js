@@ -1,7 +1,7 @@
 export default {
   defaultBrowser: {
     name: "Google Chrome",
-    profile: "Profile 3",
+    profile: "Profile 4",
   },
   handlers: [
     {
