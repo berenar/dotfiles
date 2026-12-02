@@ -18,6 +18,7 @@ export default {
         /(^|\.)factorialhr\.com$/,
         /(^|\.)loom\.com$/,
         /(^|\.)storyblok\.com$/,
+        /^notes\.granola\.ai$/,
         (url) => url.host === "linear.app" && /^\/mvst(\/|$)/.test(url.pathname),
         (url) => url.host === "github.com" && /^\/mvstgmbh(\/|$)/i.test(url.pathname),
       ].map((pattern) =>
