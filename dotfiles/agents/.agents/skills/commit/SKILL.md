@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit pending changes by planning, staging, and creating separate atomic commits for unrelated WIP. Invoke automatically when the user asks to commit, stage changes, save work to git, or split WIP into commits.
+description: Commit pending changes by planning, staging, and creating separate atomic commits for unrelated WIP. Invoke automatically when the user asks to commit, stage changes, save work to git, or split WIP into commits. Also use when committing is needed for a requested workflow, such as pushing changes or sending a PR.
 model: sonnet
 allowed-tools: Bash(git add:*) Bash(git commit:*) Bash(git status:*) Bash(git diff:*) Bash(git log:*)
 ---
@@ -35,6 +35,10 @@ Staged changes:
    - Don't pad with `various`, `several`, `some`, `misc`. If a title needs those words, the commit is too broad — split it.
 8. Title max 100 characters. No description body unless the user explicitly asks for one.
 9. Keep each commit scoped to files/hunks relevant to its change set — don't sweep in unrelated edits.
-10. Preview the full commit plan (numbered list of titles + what's in each) to the user and wait for confirmation before committing. Describe each commit in one plain sentence. If the user pushes back that it's still too clustered, split further rather than defending the grouping.
+10. Preview the full commit plan (numbered list of titles + what's in each). Describe each commit in one plain sentence.
+    - If the user asks only to commit, wait for confirmation of the plan before committing.
+    - If committing is part of a larger requested workflow, show the plan and proceed without asking for commit confirmation. This includes "commit and push", requests to create or send a PR, and requests such as "and then send a pr to mvst-agentic to add that step in", even when committing is implicit. The workflow request authorizes the commits needed to complete it.
+    - Keep that authorization scoped to the requested workflow and its related changes.
+    - If the user pushes back that the plan is still too clustered, split further rather than defending the grouping.
 11. Stage selectively for each commit and inspect `git diff --staged` before committing.
 12. Never push unless the user explicitly asks.
