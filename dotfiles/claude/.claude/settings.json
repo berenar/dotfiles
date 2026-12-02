@@ -322,6 +322,7 @@
       "effortLevel": "high"
     }
   },
+  "autoCompactWindow": 300000,
   "askUserQuestionTimeout": "never",
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {
@@ -349,7 +350,6 @@
   "verbose": true,
   "preferredNotifChannel": "auto",
   "autoCompactEnabled": true,
-  "autoCompactWindow": 300000,
   "switchModelsOnFlag": true,
   "autoContinueAtUsageLimit": true,
   "remoteControlAtStartup": false,
