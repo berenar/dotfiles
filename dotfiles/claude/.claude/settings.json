@@ -11,7 +11,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "sonnet",
   "deniedMcpServers": [
     {
       "serverName": "claude.ai Gmail"
