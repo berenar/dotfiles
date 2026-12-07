@@ -186,6 +186,8 @@ EOF
 # FZF
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
+export PATH="$HOME/.local/bin:$PATH"
+
 ################################### NVM ############################################
 
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
@@ -221,7 +223,6 @@ fi
 ################################### ZOXIDE #########################################
 
 eval "$(zoxide init zsh)"
-export PATH="$HOME/.local/bin:$PATH"
 
 # bun completions
 [ -s "/Users/berenar/.bun/_bun" ] && source "/Users/berenar/.bun/_bun"
