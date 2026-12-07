@@ -287,7 +287,7 @@
   },
   "outputStyle": "ASD-STE100",
   "spinnerTipsEnabled": true,
-  "effortLevel": "xhigh",
+  "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5": {
       "effortLevel": "high"
@@ -305,7 +305,10 @@
       "effortLevel": "medium"
     },
     "claude-sonnet-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
     }
   },
   "autoCompactWindow": 300000,
