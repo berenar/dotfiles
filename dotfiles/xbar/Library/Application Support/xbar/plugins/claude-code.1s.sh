@@ -17,7 +17,6 @@ MONITOR="$HOME/.local/bin/tmux-claude-monitor"
 # "unlimited" skips the lookup and just prints unlimited (unlimited extra usage).
 USAGE_ACCOUNTS=(
 	"claude-mvst:$HOME/.claude-mvst"
-	"claude-clbrt:$HOME/.claude-clbrt:unlimited"
 )
 USAGE_TTL=60
 USAGE_CACHE_DIR="$HOME/.cache/claude-usage-xbar"

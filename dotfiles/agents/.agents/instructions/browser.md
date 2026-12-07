@@ -9,7 +9,6 @@ Pick the profile from the owner of the repo's git remote (`git remote get-url or
 | Remote owner                | Chrome profile | `browser` id                   |
 | --------------------------- | -------------- | ------------------------------ |
 | `mvstgmbh`, `mvst-h`        | MVST           | `chrome-bernats-macbook-pro-2` |
-| `kartenmacherei`            | Celebrate      | `chrome-bernats-macbook-pro-3` |
 | any other owner, or no repo | Personal       | `chrome-bernats-macbook-pro`   |
 
 Pass the matching id as `browser` on every call that opens a tab. Without it, tabs open in Personal.

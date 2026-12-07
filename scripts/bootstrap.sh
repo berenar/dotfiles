@@ -34,9 +34,9 @@ if ! [ -x "$HOME/.local/bin/claude" ]; then
   curl -fsSL https://claude.ai/install.sh | bash
 fi
 
-log "Setting up Claude config dirs (claude-mvst, claude-clbrt)"
+log "Setting up Claude config dir (claude-mvst)"
 CLAUDE_SRC="$REPO_DIR/dotfiles/claude/.claude"
-for dir in "$HOME/.claude-mvst" "$HOME/.claude-clbrt"; do
+for dir in "$HOME/.claude-mvst"; do
   mkdir -p "$dir"
   for item in agents CLAUDE.md commands hooks instructions keybindings.json output-styles settings.json skills; do
     ln -sfn "$CLAUDE_SRC/$item" "$dir/$item"

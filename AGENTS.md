@@ -100,9 +100,8 @@ pkill -x Finicky && open -a Finicky
 ### Claude Code
 
 Configure Claude Code (env vars, plugin dirs, permissions, model) in
-`dotfiles/claude/.claude/settings.json`, not in `.zshrc`. Both `~/.claude-mvst`
-and `~/.claude-clbrt` symlink to it. Put env vars that only Claude Code needs in
-its `env` block.
+`dotfiles/claude/.claude/settings.json`, not in `.zshrc`. `~/.claude-mvst`
+symlinks to it. Put env vars that only Claude Code needs in its `env` block.
 
 Register user-scoped MCP servers in `scripts/claude-mcp-servers.sh`, not with a
 one-off `claude mcp add`. They live in `~/.claude-mvst/.claude.json`, which is

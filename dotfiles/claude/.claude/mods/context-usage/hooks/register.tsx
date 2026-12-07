@@ -32,7 +32,6 @@ const TOKEN_UNITS = [
 
 const DEFAULT_ACCOUNT_COLOR = 'cyan'
 const ACCOUNT_COLORS: Record<string, string> = {
-  clbrt: '#B083F0',
   mvst: '#8B5A2B',
 }
 

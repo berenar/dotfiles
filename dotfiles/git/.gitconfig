@@ -34,8 +34,6 @@
 [includeIf "gitdir:~/mvst/*/"]
   path = ~/mvst/.gitconfig
 
-[includeIf "gitdir:~/mvst/repos/clbrt/*/"]
-  path = ~/mvst/repos/clbrt/.gitconfig
 [credential "https://github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential

@@ -71,13 +71,9 @@ bindkey "^[[B" history-beginning-search-forward-end
 alias 'cd..'='cd_up'
 alias o="opencode"
 alias a="opencode --continue"
-alias c='echo "Oops! Use claude-mvst or claude-clbrt"'
 alias claude="CLAUDE_CONFIG_DIR=~/.claude-mvst /Users/berenar/.local/bin/claude"
 alias claude-mvst="CLAUDE_CONFIG_DIR=~/.claude-mvst /Users/berenar/.local/bin/claude"
-alias claude-clbrt="CLAUDE_CONFIG_DIR=~/.claude-clbrt /Users/berenar/.local/bin/claude"
 alias ccusage-mvst="CLAUDE_CONFIG_DIR=$HOME/.claude-mvst npx ccusage@latest claude"
-alias ccusage-clbrt="CLAUDE_CONFIG_DIR=$HOME/.claude-clbrt npx ccusage@latest claude"
-alias ccusage-all="CLAUDE_CONFIG_DIR=$HOME/.claude-mvst,$HOME/.claude-clbrt npx ccusage@latest claude"
 alias t="tmux a"
 alias l="lazygit"
 alias v="nvim"
