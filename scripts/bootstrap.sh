@@ -43,6 +43,9 @@ for dir in "$HOME/.claude-mvst" "$HOME/.claude-clbrt"; do
   done
 done
 
+log "Registering Claude Code MCP servers"
+bash "$REPO_DIR/scripts/claude-mcp-servers.sh"
+
 log "Fixing SSH config permissions"
 if [ -e "$HOME/.ssh/config" ]; then
   chmod 600 "$HOME/.ssh/config"

@@ -104,6 +104,11 @@ Configure Claude Code (env vars, plugin dirs, permissions, model) in
 and `~/.claude-clbrt` symlink to it. Put env vars that only Claude Code needs in
 its `env` block.
 
+Register user-scoped MCP servers in `scripts/claude-mcp-servers.sh`, not with a
+one-off `claude mcp add`. They live in `~/.claude-mvst/.claude.json`, which is
+not tracked. Keep credential and OAuth client files out of this repo (for
+example in `~/.config/gcloud/`) and only reference their paths.
+
 ---
 
 ## Git Conventions
