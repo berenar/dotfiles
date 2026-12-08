@@ -1,0 +1,11 @@
+[Unit]
+Description=Resource limits for the dev box user
+
+[Slice]
+MemoryAccounting=yes
+MemoryHigh=768M
+MemoryMax=1G
+MemorySwapMax=512M
+CPUQuota=200%
+IOWeight=10
+TasksMax=1024

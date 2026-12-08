@@ -1,0 +1,1 @@
+/srv/devbox.img /home/dev ext4 loop,noatime,nofail,x-systemd.device-timeout=10s 0 2

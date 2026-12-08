@@ -1,0 +1,17 @@
+#!/bin/sh
+previous_head="$1"
+[ "$previous_head" = "0000000000000000000000000000000000000000" ] || exit 0
+common_dir=$(git rev-parse --path-format=absolute --git-common-dir) || exit 0
+repo_name=$(basename "$(dirname "$common_dir")")
+env_dir="$HOME/envs/$repo_name"
+[ -d "$env_dir" ] || exit 0
+worktree_root=$(git rev-parse --show-toplevel) || exit 0
+for source in "$env_dir"/* "$env_dir"/.[!.]* "$env_dir"/..?*; do
+  [ -f "$source" ] || continue
+  target="$worktree_root/$(basename "$source")"
+  if [ -e "$target" ] || [ -L "$target" ]; then
+    continue
+  fi
+  ln -s "$source" "$target"
+done
+exit 0

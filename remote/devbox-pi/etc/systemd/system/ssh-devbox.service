@@ -1,0 +1,20 @@
+[Unit]
+Description=OpenSSH for the dev box user (Tailscale only, port 2222)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+RequiresMountsFor=/home/dev
+StartLimitIntervalSec=0
+
+[Service]
+Slice=devbox.slice
+ExecStartPre=/bin/mkdir -p /run/sshd
+ExecStartPre=/usr/sbin/sshd -t -f /etc/ssh/sshd_devbox_config
+ExecStart=/usr/sbin/sshd -D -f /etc/ssh/sshd_devbox_config
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=on-failure
+RestartSec=10
+OOMScoreAdjust=500
+
+[Install]
+WantedBy=multi-user.target

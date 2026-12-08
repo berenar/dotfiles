@@ -90,3 +90,11 @@ bash scripts/macos-remote-access.sh
 
 Configures power management (no idle sleep on AC), enables Remote Login, and
 checks Tailscale is installed. Pair with the Termius app on the phone.
+
+## Remote dev box (Raspberry Pi)
+
+The Raspberry Pi at home runs T3 Code agent threads and worktrees, so they do not use the RAM of the Mac. It runs as a sandboxed user with a 1 GB RAM limit, next to Home Assistant.
+
+- Guide, limits, rebuild steps and rollback: [docs/devbox-pi.md](docs/devbox-pi.md).
+- Files that go on the Pi: [remote/devbox-pi/](remote/devbox-pi/). This folder is not a stow package.
+- Log in: `ssh devbox-pi`.

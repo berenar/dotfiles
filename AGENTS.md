@@ -245,6 +245,8 @@ dotfiles/
   README.md             # User documentation
   scripts/
     macos-config.sh     # macOS system preferences
+  remote/
+    devbox-pi/          # Files for the Raspberry Pi dev box (NOT a stow package, see docs/devbox-pi.md)
   dotfiles/             # Stow packages directory
     agents/             # Stow package (shared agent config: skills, commands, instructions)
     claude/             # Stow package (Claude Code)

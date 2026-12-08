@@ -1,0 +1,22 @@
+[Unit]
+Description=T3 Code server for the dev box user (Tailscale IP only)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+RequiresMountsFor=/home/dev
+StartLimitIntervalSec=0
+
+[Service]
+User=dev
+Group=dev
+Slice=devbox.slice
+WorkingDirectory=/home/dev
+Environment=HOME=/home/dev
+Environment=PATH=/home/dev/.local/bin:/home/dev/.local/share/fnm/aliases/default/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=/home/dev/.config/devbox/systemd.env
+ExecStart=/home/dev/.local/bin/t3 serve --host 100.70.74.61 --port 3773 --no-browser /home/dev
+Restart=on-failure
+RestartSec=10
+OOMScoreAdjust=500
+
+[Install]
+WantedBy=multi-user.target
