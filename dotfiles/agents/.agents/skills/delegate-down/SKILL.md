@@ -35,6 +35,10 @@ Never ask the user to pick models. Infer them:
 2. Main: ask every open question in one `AskUserQuestion` call: blockers and unclear requirements only. Pick defaults for the rest. Skip the call if nothing is open.
 3. Main: start the orchestrator with `Agent`, the inferred `model` and `effort`, `run_in_background: false`, and a brief with every answer and default.
 4. Orchestrator: dispatch the workers. If it has no `Agent` tool, it returns the briefs and main dispatches them. Don't ask the user again: pick the safest option and record it. Stop only a unit that needs the user, and keep the rest running.
+   - Start every worker with `run_in_background: false`. `Agent` runs in the background by default, and then the orchestrator returns before its workers finish.
+   - Put the parallel workers in one message, so they still run at the same time.
+   - Don't return until every worker has reported. The final merge and check (for example a restack or a visual check) is the orchestrator's last step, not main's.
+   - The brief from main repeats these rules, because the orchestrator does not load this skill.
 5. Main: spot check the riskiest change, run the done check, and report what changed, the decisions taken and any stopped units. No commit unless asked.
 
 Skip the orchestrator for one or two workers.
