@@ -1,7 +1,17 @@
 ---
 name: delegate-down
-description: Run a big task with three tiers of agents. Main decides, one orchestrator coordinates, workers do the parallel work. Use when the user says "delegate down", "tiered agents", "use an orchestrator", "fan out workers", or a task splits into many independent pieces.
+description: Run a big task with three tiers of agents. Main decides, one orchestrator coordinates, workers do the parallel work. Once loaded, it stays on for the rest of the session. Use when the user says "delegate down", "tiered agents", "use an orchestrator", "fan out workers", or a task splits into many independent pieces.
 ---
+
+## Session mode
+
+Loading this skill turns on delegate mode for the rest of the session, not only for the current message.
+
+- Apply these tiers to every later request, including follow-ups, fixes and "one more thing" asks. Don't wait for the user to say "delegate down" again.
+- Main stays a coordinator. It reads to scope, decides, dispatches and checks. It does not do bulk edits, searches or test runs itself.
+- Reuse the orchestrator model and effort chosen the first time. Don't ask again unless the user changes it.
+- A small request (one or two files, a quick answer) goes straight to one worker. Main does it alone only for a trivial lookup or a one-line answer with no edits.
+- Delegate mode ends only when the user says so ("stop delegating", "do it yourself", "delegate off").
 
 ## Tiers
 
