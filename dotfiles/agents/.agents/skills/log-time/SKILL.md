@@ -65,7 +65,7 @@ If a client has several MVST OS projects (for example ZGONC: DDS v2, ZGONC Middl
 
 ## 4. Present
 
-Main shows, per day, a table with: project, start-end, minutes, description, Linear issue.
+Main shows, per day, a table with: project, start-end, hours, description, Linear issue. Show durations and totals in hours (for example 0.5h, 2h), never in minutes.
 
 Then:
 

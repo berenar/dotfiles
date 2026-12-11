@@ -20,8 +20,11 @@ Keep it under about 60 rules. Rules hold project names, keywords and patterns on
 
 ## Durations and rounding
 
+- Run before the end of the day and the user names what they will work on for the rest of it -> fill the client gap with one block on that project, starting after the last entry (learned 2026-12-11)
+
 ## Descriptions
 
 ## Sources and evidence
 
+- Git branch name holds a Linear id (for example liwa-387) -> link that issue to the matching entry (learned 2026-12-11)
 - Client work can live in T3 scratch projects, not only in repos (learned 2026-12-11)
