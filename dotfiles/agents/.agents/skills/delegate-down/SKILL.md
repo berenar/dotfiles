@@ -12,6 +12,7 @@ Loading this skill turns on delegate mode for the rest of the session, not only 
 - Keep the same orchestrator model and effort for the whole session, unless the user changes it.
 - A small request (one or two files, a quick answer) goes straight to one worker. Main does it alone only for a trivial lookup or a one-line answer with no edits.
 - Delegate mode ends only when the user says so ("stop delegating", "do it yourself", "delegate off").
+- A compaction does not end delegate mode. After a compaction, start the first reply with "delegate mode: on" and keep the same tiers.
 
 ## Tiers
 
