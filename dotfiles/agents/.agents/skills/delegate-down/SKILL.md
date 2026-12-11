@@ -18,7 +18,7 @@ Loading this skill turns on delegate mode for the rest of the session, not only 
 
 - **Main** (this session): scopes the task, starts the orchestrator, checks the result. No bulk work.
 - **Orchestrator** (same model as main): splits the work, dispatches workers in parallel, merges their output, returns a short summary.
-- **Workers**: one narrow brief each. Parallel editors get `isolation: "worktree"`. Workers never spawn agents or commit.
+- **Workers**: one narrow brief each. Parallel editors get `isolation: "worktree"`. Workers never spawn agents. Workers commit only when the user asked for commits, and then each worker commits its own unit with the `commit` skill. Push only after the merge step, and only if the user asked.
 
 ## Models
 
@@ -40,6 +40,6 @@ Never ask the user to pick models. Infer them:
    - Put the parallel workers in one message, so they still run at the same time.
    - Don't return until every worker has reported. The final merge and check (for example a restack or a visual check) is the orchestrator's last step, not main's.
    - The brief from main repeats these rules, because the orchestrator does not load this skill.
-5. Main: spot check the riskiest change, run the done check, and report what changed, the decisions taken and any stopped units. No commit unless asked.
+5. Main: spot check the riskiest change, run the done check, and report what changed, the decisions taken and any stopped units. No commit or push unless the user asked for it.
 
 Skip the orchestrator for one or two workers.
