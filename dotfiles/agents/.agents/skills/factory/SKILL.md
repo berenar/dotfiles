@@ -105,7 +105,6 @@ Keep it short. One table, then the drafts.
 - For each finished thread: PR URL, check state, screenshot paths I must upload.
 - Last, the defaults: every default a thread used, grouped by issue, each with the PR it belongs to. Do not ask about them. I correct a default in the thread or in the PR review.
 - If threads are still running and this is a single run, wait with `t3_thread_wait` (`untilDelegatedWorkSettled: true`) and report again. Call it again after a timeout, and after a completed run if the thread started a new one. In a loop, do not wait. The next run collects them.
-- When at least one PR opened or one thread stopped, send one push with the `notify-phone` skill.
 
 ## Loop use
 
