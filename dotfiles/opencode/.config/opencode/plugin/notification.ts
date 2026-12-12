@@ -46,9 +46,7 @@ export const NotificationPlugin: Plugin = async ({
     };
   };
 
-  const ntfyTopic = "opencode-berenar-a8f3k2x9q1";
-  const ntfyBaseUrl = "https://ntfy.sh";
-  const maxPhoneMessageLength = 500;
+  const maxMessageLength = 500;
   const lastAssistantBySession = new Map<
     string,
     {
@@ -63,40 +61,18 @@ export const NotificationPlugin: Plugin = async ({
     return result.trim() === "kitty";
   };
 
-  const sendDesktopNotification = async (message: string) => {
+  const sendNotification = async (message: string) => {
     const script = `display notification ${JSON.stringify(message)} with title "opencode" sound name "Pop"`;
     await $`osascript -e ${script}`;
   };
 
-  const sendPhoneNotification = async (message: string) => {
-    if (!ntfyTopic) {
-      return;
-    }
-
-    await fetch(`${ntfyBaseUrl}/${ntfyTopic}`, {
-      method: "POST",
-      headers: {
-        Title: "opencode",
-        Priority: "default",
-      },
-      body: message,
-    });
-  };
-
-  const sendNotification = async (message: string) => {
-    await Promise.allSettled([
-      sendDesktopNotification(message),
-      sendPhoneNotification(message),
-    ]);
-  };
-
-  const formatPhoneMessage = (message: string) => {
+  const formatMessage = (message: string) => {
     const trimmedMessage = message.trim();
-    if (trimmedMessage.length <= maxPhoneMessageLength) {
+    if (trimmedMessage.length <= maxMessageLength) {
       return trimmedMessage;
     }
 
-    return `${trimmedMessage.slice(0, maxPhoneMessageLength - 1).trimEnd()}...`;
+    return `${trimmedMessage.slice(0, maxMessageLength - 1).trimEnd()}...`;
   };
 
   const getLastAssistantText = async (sessionID: string) => {
@@ -201,7 +177,7 @@ export const NotificationPlugin: Plugin = async ({
             sessionIdleEvent.properties.sessionID,
           );
           const message = assistantText
-            ? `OpenCode reply\n\n${formatPhoneMessage(assistantText)}`
+            ? `OpenCode reply\n\n${formatMessage(assistantText)}`
             : "Hey! Waiting for you...";
 
           await sendNotification(message);

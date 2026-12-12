@@ -48,4 +48,3 @@ Never say FULL while a blocker is open. If you are not sure, it is a blocker.
 - Do not ask new questions. For a small new ambiguity, choose the sensible default, add it to "Defaults I chose" and continue.
 - Stop only for a real blocker that you could not foresee. Report it, then continue with the work that does not depend on it.
 - At the end, list every default you chose so the user can review them.
-- If the `notify-phone` skill is available, notify the user at the end and at any hard stop.
