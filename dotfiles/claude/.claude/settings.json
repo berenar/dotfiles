@@ -321,7 +321,7 @@
       "effortLevel": "medium"
     }
   },
-  "autoCompactWindow": 300000,
+  "autoCompactWindow": 400000,
   "askUserQuestionTimeout": "never",
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {
