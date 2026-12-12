@@ -12,6 +12,7 @@
     "/Users/berenar/.agents/instructions/identity.md",
     "/Users/berenar/.agents/instructions/tooling-preferences.md",
     "/Users/berenar/.agents/instructions/browser.md",
+    "/Users/berenar/.agents/instructions/visual-output.md",
     "CLAUDE.md",
     ".cursor/rules/*.md",
     "GEMINI.md",
