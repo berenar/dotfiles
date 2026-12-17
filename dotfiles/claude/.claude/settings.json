@@ -16,6 +16,9 @@
   "deniedMcpServers": [
     {
       "serverName": "claude.ai Gmail"
+    },
+    {
+      "serverName": "claude.ai GoDaddy"
     }
   ],
   "skillOverrides": {
