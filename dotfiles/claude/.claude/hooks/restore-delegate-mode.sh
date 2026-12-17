@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly RESTORE_MESSAGE='Delegate mode was on before the compaction, so it is still on. Load the delegate-down skill again now and keep its tiers for every request. Start your next reply with the line "delegate mode: on".'
+readonly RESTORE_MESSAGE='Delegate mode was used before the compaction. If that task is not finished, load the delegate-down skill again now, keep its tiers for the rest of the task, and start your next reply with the line "delegate mode: on". If the task is finished, ignore this message.'
 
 transcript_path=$(jq -r '.transcript_path // empty')
 if [ ! -f "$transcript_path" ]; then
