@@ -71,7 +71,7 @@ Applies to Slack messages, PR bodies, issue comments, emails and 1on1 notes that
   - Light humour and irony are fine: "but you do you, head of FE". Laughs are "hahahahaha" or "hehe", never "lol".
   - Slack emoji shortcodes, at most one per message: `:slightly_smiling_face:`, `:confused:`, `:fire:`, `:rocket:`, `:pray:`.
   - Lead with the @mention when a message is for someone: "@dario <link>". A link alone is often the whole message.
-- Longer updates and announcements (only when I ask): capitalised sentences, short paragraphs, first person, honest, with concrete numbers. Emoji shortcodes as bullet markers (`:zap:`, `:pray:`) and one joke are fine. No headings, no bold labels, no "TL;DR".
+- Longer updates and announcements (only when I ask): capitalised sentences, short paragraphs, first person, honest, with concrete numbers. Never use emoji in section titles or as bullet markers. An emoji shortcode inside a sentence and one joke are fine. No headings, no bold labels, no "TL;DR".
 - Language: English by default. Catalan (Mallorcan: "tenc", "ido", "crida'm") only when I write to Catalan speakers in Catalan.
 
 ## Build Mode
