@@ -1,7 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json", // See docs: https://opencode.ai/docs/config/
-  "model": "opencode/kimi-k2.6",
-  "autoupdate": true,
+  "model": "opencode/big-pickle",
   "username": "Bernat",
   "instructions": [
     // these are relative to where opencode is run from, therefore the global ones need full paths
@@ -13,93 +12,5 @@
     "/Users/berenar/.agents/instructions/tooling-preferences.md",
     "/Users/berenar/.agents/instructions/browser.md",
     "/Users/berenar/.agents/instructions/visual-output.md",
-    "CLAUDE.md",
-    ".cursor/rules/*.md",
-    "GEMINI.md",
-    "WINDSURF.md",
   ],
-  "plugin": ["cc-safety-net"],
-  "permission": {
-    "bash": {
-      "make *": "allow",
-      "echo *": "allow",
-      "grep *": "allow",
-      "cat *": "allow",
-    },
-  },
-  "provider": {
-    "openai": {
-      "models": {
-        "gpt-5.4": {
-          "variants": {
-            "none": { "disabled": true },
-            "minimal": { "disabled": true },
-            "low": { "disabled": true },
-            "medium": { "disabled": true },
-            "xhigh": { "disabled": true },
-          },
-        },
-      },
-    },
-    "github-copilot": {
-      "models": {
-        "gpt-5-mini": {
-          "variants": {
-            "none": { "disabled": true },
-            "minimal": { "disabled": true },
-            "low": { "disabled": true },
-            "medium": { "disabled": true },
-            "xhigh": { "disabled": true },
-          },
-        },
-      },
-    },
-  },
-  "default_agent": "plan",
-  "agent": {
-    "plan": { "color": "#39C5CF" },
-    "build": { "color": "#A855F7" },
-  },
-  "mcp": {
-    // Quite useful
-    "linear": {
-      "enabled": false,
-      "type": "local",
-      "command": ["npx", "-y", "mcp-remote", "https://mcp.linear.app/mcp"],
-    },
-    "sentry": {
-      "enabled": false,
-      "type": "remote",
-      "url": "https://mcp.sentry.dev/mcp",
-    },
-    "figma": {
-      "enabled": false,
-      "type": "remote",
-      "url": "https://mcp.figma.com/mcp",
-    },
-    "chrome-devtools": {
-      "enabled": false,
-      "type": "local",
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
-    },
-    // Barely useful
-    "github": {
-      "enabled": false, // using gh cli instead
-      "type": "local",
-      "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
-      "environment": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_PERSONAL_ACCESS_TOKEN}",
-      },
-    },
-    "notion": {
-      "enabled": false,
-      "type": "remote",
-      "url": "https://mcp.notion.com/mcp",
-    },
-    "mcp-mermaid": {
-      "enabled": false,
-      "type": "local",
-      "command": ["npx", "-y", "mcp-mermaid"],
-    },
-  },
 }
