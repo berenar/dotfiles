@@ -122,13 +122,14 @@ This repository uses **conventional commits**.
 
 ### Deleting Files
 
-Use `trash` instead of `rm` for safety (allows recovery):
+Use `trash` for files that a human created or edited (allows recovery). Use `rm` for
+files that an agent created and for generated files that git ignores:
 
 ```bash
-# Preferred
+# Human files
 trash ~/.config/old-app
 
-# Only for dependencies
+# Dependencies, build output, agent temp files
 rm -rf node_modules
 ```
 
