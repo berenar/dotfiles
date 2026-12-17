@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Send a cheap read-only subagent (Haiku by default) to explore the codebase and report back only file paths, line ranges and a one-line reason each — so the expensive main session learns what to read without burning its own context exploring. Use when the user says "scout", "go find where X is", "gather context on X", "which files handle X", or before planning/implementing in an unfamiliar area of the code.
+description: Cheap read-only subagent that returns file paths and line ranges. Use for "scout", "which files handle X" or before work in unfamiliar code.
 argument-hint: "What are you looking for?"
 ---
 

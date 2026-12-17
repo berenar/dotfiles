@@ -1,6 +1,6 @@
 ---
 name: challenge-this
-description: Spawn a fresh subagent, in an unbiased context with no memory of the current conversation, to adversarially challenge the current plan, approach, or facts under discussion — then report back what holds up and what doesn't. Asks the user which model and reasoning effort to use for the challenger, recommending a more capable model than the current session. Use when the user wants a second opinion, wants to stress-test a plan with a sharper/independent reviewer, says "challenge this", "poke holes in this", "play devil's advocate", or wants an adversarial review.
+description: Have a fresh, unbiased subagent attack the current plan or facts. Use for "challenge this", "poke holes" or a second opinion.
 allowed-tools: Agent, AskUserQuestion
 ---
 

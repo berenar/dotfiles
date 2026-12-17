@@ -1,6 +1,6 @@
 ---
 name: unblock-and-go
-description: Front-load every question and blocker of a task before the work starts, so the rest of the plan runs autonomously with no stop for the user. Finds blockers step by step, solves the ones the agent can solve, asks all remaining questions in one batch, gets approval for hard-to-reverse actions in advance, and states clearly which steps will still need the user. Use when the user says "unblock and go", "unblock first", "ask me everything now", "ask your questions now", "solve blockers now", "front-load questions", "so you can work autonomously", "I'm leaving", or before a long unattended run.
+description: Ask every question and solve every blocker before the work starts. Use for "unblock and go", "ask me everything now" or a long unattended run.
 ---
 
 # Unblock and go

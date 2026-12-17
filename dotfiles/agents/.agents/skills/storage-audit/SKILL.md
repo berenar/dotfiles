@@ -1,6 +1,6 @@
 ---
 name: storage-audit
-description: Analyse disk usage on this Mac with the mole CLI (`mo analyze`), list the biggest contributors to low free space, and suggest cleanups ordered by gain. Report-first, never deletes without confirmation. Use when the user says "storage audit", "disk is full", "low on storage", "what uses my disk", "free up space", "I should have more free storage", or asks what the biggest folders on the computer are.
+description: Find what uses disk space on this Mac and suggest cleanups. Use for "disk is full", "free up space" or "storage audit".
 ---
 
 # Storage audit

@@ -1,28 +1,6 @@
 ---
 name: home-assistant-best-practices
-description: >
-  Best practices for HA automations, helpers, scripts, controls, and dashboards.
-
-  TRIGGER THIS SKILL WHEN:
-  - Creating or editing automations, scripts, scenes, or dashboards
-  - Choosing between template sensors and built-in helpers
-  - Restructuring triggers, conditions, or automation modes
-  - Setting up Zigbee button/remote automations
-  - Renaming entities or migrating device_id to entity_id
-  - Configuring dashboard cards or selecting helpers
-  - Looking up card types or domain docs
-  - Writing or reviewing AppDaemon apps
-  - Authoring or editing reusable Blueprints
-
-  SYMPTOMS:
-  - Agent uses Jinja2 templates where native options exist
-  - Agent uses device_id instead of entity_id
-  - Agent changes entity IDs without checking consumers
-  - Wrong automation mode
-  - Agent hard-codes values or uses raw sensor over helper
-  - Agent edits .storage, writes YAML, or generates YAML snippets
-  - Agent tells user to edit configuration.yaml for UI integrations
-  - Agent hardcodes entities in a Blueprint or uses free-text input over a selector
+description: Best practices for Home Assistant. Use before you create or edit automations, helpers, scripts, scenes, dashboards, blueprints or entity names.
 metadata:
   version: 17
 ---

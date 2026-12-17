@@ -1,6 +1,6 @@
 ---
 name: memory-log
-description: Answer questions about RAM and memory usage on this Mac from the memlog history (a SQLite db sampled every minute by a LaunchAgent). Use when the user asks which apps or processes use the most memory, why the Mac is slow or swapping, memory pressure, swap, leaks, memory growth over time, what happened at a given time, or anything about RAM usage history. Also use to check, start or stop the memlog recorder.
+description: Answer questions about RAM use on this Mac from the memlog history. Use for memory pressure, swap, leaks or a slow Mac.
 ---
 
 # memory-log

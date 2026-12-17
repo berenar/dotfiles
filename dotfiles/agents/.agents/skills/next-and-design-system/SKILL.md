@@ -1,6 +1,6 @@
 ---
 name: next-and-design-system
-description: Rules for Next.js and design-system work. Invoke automatically when editing Next.js code (app/, pages/, route handlers, server/client components, `"use client"`, server actions), when changing styling/colors/borders/backgrounds, when working with design tokens, or when the user mentions ds, design system, tokens, theme, or Tailwind/CSS variables.
+description: Rules for Next.js and design system work. Use when you edit Next.js code, styling, design tokens, theme or Tailwind.
 ---
 
 ## Next.js

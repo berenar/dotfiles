@@ -1,6 +1,6 @@
 ---
 name: cost-estimator
-description: Estimate AWS costs for CDK projects using real-time pricing data. Use when calculating infrastructure costs, generating pricing reports, or analyzing CDK resource costs before deployment.
+description: Estimate AWS costs of CDK projects with real-time pricing. Use for infrastructure cost questions before a deployment.
 license: MIT
 metadata:
   author: sample-skills-for-builders

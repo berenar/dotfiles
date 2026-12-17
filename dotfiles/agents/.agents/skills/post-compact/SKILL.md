@@ -1,6 +1,6 @@
 ---
 name: post-compact
-description: Re-orient after a conversation compaction. Give a short, scannable summary of where the work stands and what's next. Use right after a compaction, or when the user asks "where are we?" / "what were we doing?".
+description: Short summary of where the work stands and what is next. Use after a compaction or for "where are we?".
 ---
 
 Re-orient after a compaction. Give the user a short, scannable summary of the current state of the work.

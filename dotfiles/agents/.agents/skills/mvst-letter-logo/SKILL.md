@@ -1,6 +1,6 @@
 ---
 name: mvst-letter-logo
-description: Create MVST-style single-letter project logos, monograms, and favicons. Use for requests like “the same logo but a B” or “an S icon for MVST Stats”, with the white wordmark lettering and charcoal grid.
+description: Create MVST-style single-letter logos, monograms and favicons. Use for "the same logo but a B".
 ---
 
 # MVST letter logo
