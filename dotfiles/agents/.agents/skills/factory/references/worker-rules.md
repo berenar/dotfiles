@@ -57,7 +57,7 @@ These come from corrections I gave agents many times.
 - Screenshots: save them to `~/Downloads/<ISSUE-ID>/<timestamp>/`, with one timestamp per run of this thread (`date +%Y%m%d-%H%M%S`, taken once at the start). Not to a scratchpad or temp folder. Do not put broken image links in the PR. List the file paths in your report. I upload them.
 - Say done only after you verified in the real target. Say what you tested and what you did not.
 - Parallel threads share this machine. Kill only PIDs you started. Never `pkill`, `killall` or kill by port. Pick a free port. Name browser sessions, temp files and containers with the issue id.
-- Use `trash`, not `rm`. No `git stash`.
+- Use `trash`, not `rm`. Exception: use `rm -rf` for installed dependencies such as `node_modules`. No `git stash`.
 - After two failed attempts at the same problem, stop.
 
 ## When to stop

@@ -31,6 +31,7 @@ If the repo doesn't have stacked PRs enabled (`gh stack` exits with code 9), kee
 ### File Deletion
 
 Don't use `rm` to delete files or directories, use `trash` instead. It's safer and it allows restoring.
+Exception: delete installed dependencies (`node_modules`, `.venv`, `vendor/bundle` and similar) with `rm -rf`. They fill up the trash fast and a reinstall restores them. Before you delete a folder, check that git does not track it.
 
 ### Docker
 
