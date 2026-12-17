@@ -281,8 +281,8 @@
     "frontend-design@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "cc-plugin-telemetry@builtin": false,
-    "image-preview@better-claude": true,
-    "amazon@danielrosehill": true
+    "image-preview@better-claude": false,
+    "amazon@danielrosehill": false
   },
   "extraKnownMarketplaces": {
     "claude-image-view": {
