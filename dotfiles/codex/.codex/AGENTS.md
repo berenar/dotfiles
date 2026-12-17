@@ -228,8 +228,10 @@ you can run `open -a OrbStack` to start the Docker daemon (I'm using OrbStack on
 
 ## Browser
 
-Use the `browse` MCP server (OpenCode Browse) when a task needs my real Chrome session: logins, cookies or extensions.
-Use `agent-browser` for clean, logged-out testing of local apps.
+Use one of these two tools:
+
+- `agent-browser` (CLI, headless) is the default: local apps, UI tests, screenshots and public pages. It does not open a window.
+- `browse` MCP server (OpenCode Browse) controls my real Chrome. Use it only when I ask for my browser, or when the task needs my logins, cookies or extensions.
 
 My Chrome has one profile per context. Each profile is a separate `browse` browser with a fixed id.
 Pick the profile from the owner of the repo's git remote (`git remote get-url origin`):
