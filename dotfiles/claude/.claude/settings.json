@@ -13,6 +13,28 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "skillOverrides": {
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "agent-reach": "off",
+    "audit-lighthouse": "off",
+    "cost-estimator": "off",
+    "diagnose": "off",
+    "grill-with-docs": "off",
+    "home-assistant-best-practices": "off",
+    "next-and-design-system": "off",
+    "post-compact": "off",
+    "prototype": "off",
+    "scout": "off",
+    "teach": "off",
+    "test-or-code": "off",
+    "zoom-out": "off",
+    "implement-in-parallel": "off",
+    "plan-in-parallel": "off",
+    "plan-linear-task": "off",
+    "understand-branch-changes": "off"
+  },
   "deniedMcpServers": [
     {
       "serverName": "claude.ai Gmail"
@@ -21,11 +43,6 @@
       "serverName": "claude.ai GoDaddy"
     }
   ],
-  "skillOverrides": {
-    "anthropic-skills:built-in-browser": "off",
-    "anthropic-skills:chrome-browser": "off",
-    "anthropic-skills:computer-use": "off"
-  },
   "hooks": {
     "PostToolUse": [
       {
