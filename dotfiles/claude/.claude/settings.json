@@ -41,6 +41,69 @@
     },
     {
       "serverName": "claude.ai GoDaddy"
+    },
+    {
+      "serverName": "claude.ai Asana"
+    },
+    {
+      "serverName": "claude.ai Atlassian"
+    },
+    {
+      "serverName": "claude.ai Atlassian MCP"
+    },
+    {
+      "serverName": "claude.ai Attio"
+    },
+    {
+      "serverName": "claude.ai Box"
+    },
+    {
+      "serverName": "claude.ai Canva"
+    },
+    {
+      "serverName": "claude.ai Clay"
+    },
+    {
+      "serverName": "claude.ai Excalidraw"
+    },
+    {
+      "serverName": "claude.ai Google Slides"
+    },
+    {
+      "serverName": "claude.ai HubSpot"
+    },
+    {
+      "serverName": "claude.ai Intercom"
+    },
+    {
+      "serverName": "claude.ai Microsoft 365"
+    },
+    {
+      "serverName": "claude.ai monday.com"
+    },
+    {
+      "serverName": "claude.ai MVST OS (staging)"
+    },
+    {
+      "serverName": "claude.ai MVST Studio"
+    },
+    {
+      "serverName": "claude.ai oak padel"
+    },
+    {
+      "serverName": "claude.ai Qonto"
+    },
+    {
+      "serverName": "claude.ai Stripe"
+    },
+    {
+      "serverName": "claude.ai Supabase"
+    },
+    {
+      "serverName": "claude.ai Things Cloud"
+    },
+    {
+      "serverName": "claude.ai Vercel"
     }
   ],
   "hooks": {
