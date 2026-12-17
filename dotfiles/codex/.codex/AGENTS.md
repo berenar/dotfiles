@@ -226,6 +226,17 @@ Don't use `rm` to delete files or directories, use `trash` instead. It's safer a
 If you ever get an error like `Cannot connect to the Docker daemon at ... run/docker.sock. Is the docker daemon running?`,
 you can run `open -a OrbStack` to start the Docker daemon (I'm using OrbStack on macOS).
 
+### Local URLs (Tailscale)
+
+I often follow sessions from my phone, which reaches this Mac only through Tailscale. A `localhost` link does not open there.
+
+- When you give me a link to a local server, always give two links: the `localhost` link and the Tailscale link `http://<tailscale ip -4>:<port>`. Run `tailscale ip -4` to get the IP.
+- If `tailscale ip -4` fails or returns nothing, Tailscale is off. Give only the `localhost` link and say that Tailscale is off.
+- The server must listen on all interfaces, not only loopback. Start dev servers with the host flag when needed: `--host 0.0.0.0` (Vite, Astro), `-H 0.0.0.0` (Next.js), `--host 0.0.0.0` (uvicorn), `HOST=0.0.0.0` for others.
+- Check that the link works before you send it: `curl -sI http://<tailscale ip>:<port>`.
+- Use the IP, not the MagicDNS name. Vite and some other dev servers block unknown host names.
+- If HMR or dev assets fail on the IP, add it to the framework's allowed origins (for example `allowedDevOrigins` in Next.js), and tell me.
+
 ## Browser
 
 Use one of these two tools:
