@@ -7,9 +7,7 @@ description: Create a new agent skill with the right structure. Use to write or 
 
 ## Where skills live (this dotfiles repo)
 
-Skill source goes under `~/dotfiles/dotfiles/agents/.agents/skills/<skill-name>/`. The Claude config picks it up via a relative symlink at `~/dotfiles/dotfiles/claude/.claude/skills/<skill-name>` → `../../../agents/.agents/skills/<skill-name>`.
-
-After creating or editing a skill, run `~/dotfiles/scripts/sync-skill-symlinks.sh` to ensure the symlink exists. The repo's pre-commit hook will fail otherwise.
+Skill source goes under `~/dotfiles/dotfiles/agents/.agents/skills/<skill-name>/`. `~/.claude/skills` is a symlink to that whole folder, and OpenCode and Codex read it too. A new skill needs no symlink of its own. Start a new session to load it.
 
 ## Process
 
@@ -24,9 +22,7 @@ After creating or editing a skill, run `~/dotfiles/scripts/sync-skill-symlinks.s
    - Additional reference files if content exceeds 500 lines
    - Utility scripts if deterministic operations needed
 
-3. **Wire it up** - run `~/dotfiles/scripts/sync-skill-symlinks.sh` so the Claude config sees it.
-
-4. **Review with user** - present draft and ask:
+3. **Review with user** - present draft and ask:
    - Does this cover your use cases?
    - Anything missing or unclear?
    - Should any section be more/less detailed?
