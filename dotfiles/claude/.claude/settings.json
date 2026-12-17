@@ -12,7 +12,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "sonnet",
+  "model": "opus",
   "deniedMcpServers": [
     {
       "serverName": "claude.ai Gmail"
@@ -321,7 +321,7 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "low"
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
@@ -331,6 +331,7 @@
     }
   },
   "autoCompactWindow": 400000,
+  "advisorModel": "fable",
   "askUserQuestionTimeout": "never",
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {
