@@ -39,7 +39,7 @@ Count only human messages. Skip scheduled-task, compaction, delegated-task and s
 
 Claude Code transcripts:
 
-- Folders: `~/.claude-mvst/projects`, `~/.claude/projects`, `~/.claude-clbrt/projects`.
+- Folders: `~/.claude-mvst/projects`, `~/.claude/projects`.
 - Files: `*.jsonl`. Each line has a UTC `timestamp` and a `cwd`.
 
 T3 Code:
