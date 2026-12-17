@@ -30,8 +30,17 @@ If the repo doesn't have stacked PRs enabled (`gh stack` exits with code 9), kee
 
 ### File Deletion
 
-Don't use `rm` to delete files or directories, use `trash` instead. It's safer and it allows restoring.
-Exception: delete installed dependencies (`node_modules`, `.venv`, `vendor/bundle` and similar) with `rm -rf`. They fill up the trash fast and a reinstall restores them. Before you delete a folder, check that git does not track it.
+`trash` is only for files that a human created or edited. It allows restoring them.
+Delete everything else with `rm`, because it fills up the trash and nobody restores it:
+
+- Files that you or another agent created: scratchpad files, screenshots, logs, pid files, test scripts.
+- Generated files that git ignores: installed dependencies (`node_modules`, `.venv`), build output and caches (`.next`, `dist`, `.turbo`, `coverage`).
+
+Before you use `rm`:
+
+- Check that git does not track the path.
+- Use explicit paths. Do not use a broad glob or a variable that can be empty.
+- If you are not sure who created the file, use `trash`. Always use `trash` for `.env` files.
 
 ### Docker
 
