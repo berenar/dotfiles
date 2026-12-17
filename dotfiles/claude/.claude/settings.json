@@ -194,7 +194,6 @@
     "frontend-design@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "cc-plugin-telemetry@builtin": false,
-    "image-preview@better-claude": false,
     "amazon@danielrosehill": false
   },
   "extraKnownMarketplaces": {
@@ -250,11 +249,6 @@
     "cc-plugin-agents-md@builtin": {
       "options": {
         "instructionFiles": "claude-md-and-agents-md"
-      }
-    },
-    "image-preview@better-claude": {
-      "options": {
-        "window": true
       }
     }
   },
