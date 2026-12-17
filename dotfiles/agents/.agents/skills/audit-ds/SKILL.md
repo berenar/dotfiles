@@ -1,6 +1,6 @@
 ---
 name: audit-ds
-description: Audit and realign a project's design system. Finds hardcoded colors/values that bypass DS tokens, unused DS tokens, and font inconsistencies. Use when the user wants to check DS coverage, hunt down hardcoded styling, or readjust styling to flow through the DS.
+description: Find hardcoded styles that bypass design system tokens, unused tokens and font mismatches. Use to audit or realign a DS.
 allowed-tools: Bash, Read, Edit, Grep, Glob, Agent
 ---
 

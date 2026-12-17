@@ -1,6 +1,6 @@
 ---
 name: worktree-task
-description: Implement a task in an isolated git worktree, install dependencies, link .env files, then start the dev server on a free port and report the URL. Use when the user wants to run changes in parallel with other instances on the same repo without disturbing the current working tree.
+description: Implement a task in an isolated git worktree with its own dev server. Use to run changes in parallel on the same repo.
 ---
 
 ## Task

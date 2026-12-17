@@ -1,6 +1,6 @@
 ---
 name: test-or-code
-description: Adjudicates a failing test — decides whether the test is wrong, the code is wrong, both, or neither (flake/environment) — using evidence independent of both artifacts. Report-only, never edits. Use before changing a failing test's assertions, expected values, selectors, timeouts or retries; before changing production code just to turn a test green; when e2e or unit tests fail on a PR or in CI; when the user asks "is the test wrong or is it a real bug?"; and as a double-check on any already-proposed fix to a failing test.
+description: Decide whether a failing test or the code is wrong. Report-only. Use before you change either one to make a test pass.
 ---
 
 # Test or Code

@@ -1,6 +1,6 @@
 ---
 name: log-time
-description: Build and write MVST OS time entries from calendar, Linear, GitHub, Slack, meetings and AI session history. Fetches evidence with parallel haiku subagents, merges it into a proposed schedule, shows it for review, and writes only after approval. Use when the user says "log my time", "log time", "time entries", "fill my hours", "what did I work on today", or from the daily 17:00 scheduled run.
+description: Draft and write MVST OS time entries from calendar, Linear, GitHub and Slack. Use for "log my time", "fill my hours" or the daily scheduled run.
 ---
 
 # Log time

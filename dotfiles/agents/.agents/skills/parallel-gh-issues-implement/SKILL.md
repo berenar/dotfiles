@@ -1,6 +1,6 @@
 ---
 name: parallel-gh-issues-implement
-description: Fetch open GitHub issues for the current repo, group them by conflict risk, then implement each group in parallel via Sonnet subagents in separate git worktrees. Each worktree builds and starts the app on its own port, and the skill returns a comparison table for manual QA.
+description: Implement open GitHub issues in parallel with subagents in worktrees, then return a QA table.
 allowed-tools: Bash, Read, Write, Edit, Agent, AskUserQuestion, ToolSearch
 ---
 

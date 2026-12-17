@@ -1,6 +1,6 @@
 ---
 name: external-links
-description: How to fetch content from external tools when the user pastes a URL. Invoke automatically whenever a message contains a URL pointing to linear.app, github.com, gitlab (any host), notion.so, or sentry.io — before attempting WebFetch on those domains.
+description: How to fetch linear.app, github.com, gitlab, notion.so and sentry.io URLs. Use when a message contains one, before WebFetch.
 ---
 
 ## How to fetch each service

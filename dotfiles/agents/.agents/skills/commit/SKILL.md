@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit pending changes by planning, staging, and creating separate atomic commits for unrelated WIP. Invoke automatically when the user asks to commit, stage changes, save work to git, or split WIP into commits. Also use when committing is needed for a requested workflow, such as pushing changes or sending a PR.
+description: Split pending changes into atomic commits. Use whenever the user asks to commit, or a requested workflow (push, PR) needs a commit.
 model: sonnet
 allowed-tools: Bash(git add:*) Bash(git commit:*) Bash(git status:*) Bash(git diff:*) Bash(git log:*)
 ---

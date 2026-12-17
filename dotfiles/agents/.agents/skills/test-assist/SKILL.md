@@ -1,6 +1,6 @@
 ---
 name: test-assist
-description: Guide the user through manually testing the current branch — start the services it needs, resolve the exact URL (or curl/CLI command) that shows each change, open it, and hand over a checklist of what to click and what should happen. Does not run or write automated tests and does not verify anything itself; a human does the testing. Use when the user asks how to test this branch, wants to try the changes by hand, asks for a QA plan or manual test checklist, says "let me test it" or "how do I check this works", or wants the app running to review a PR.
+description: Prepare manual testing of the current branch, with services, URLs and a checklist. Use for "how do I test this" or a QA plan.
 ---
 
 # test-assist

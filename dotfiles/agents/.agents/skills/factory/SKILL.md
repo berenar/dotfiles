@@ -1,6 +1,6 @@
 ---
 name: factory
-description: Take the Linear issues assigned to me and drive each one to a draft PR in its own T3 Code thread and worktree. Triage, readiness gate, front-loaded questions, launch, collect. Safe to run in a loop. Use when the user says "factory", "run the factory", "work my tickets", "take my Linear issues", or runs /loop with this skill.
+description: Drive my assigned Linear issues to draft PRs, each in its own T3 Code thread. Use for "run the factory" or "work my tickets".
 ---
 
 # Factory

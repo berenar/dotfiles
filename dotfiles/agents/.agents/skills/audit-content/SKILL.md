@@ -1,6 +1,6 @@
 ---
 name: audit-content
-description: Audits the copy of a multilingual project (next-intl, i18next, vue-i18n, Rails locales, etc.) for grammar errors, register inconsistencies (e.g. tu/vostè mixing in Catalan, tú/usted in Spanish), cross-locale structural gaps, non-idiomatic phrasing, and formatting issues. Discovers the locale files, presents findings in severity-grouped tables, then asks the user to confirm each group before applying any fix. Use when the user says "audit copy", "check translations", "find copy inconsistencies", "review locale files", or wants to check multilingual content quality.
+description: Audit multilingual copy and locale files for grammar, tone and missing keys. Use for "audit copy" or "check translations".
 allowed-tools: Bash, Read, Edit, Grep, Glob, Agent
 ---
 

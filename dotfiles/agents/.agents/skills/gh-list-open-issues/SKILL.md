@@ -1,6 +1,6 @@
 ---
 name: gh-list-open-issues
-description: List the open GitHub issues for the current repository using the `gh` CLI. Use when the user asks to see, list, or check open issues, the issue backlog, or what's pending on GitHub.
+description: List the open GitHub issues of the current repo with gh. Use when the user asks for open issues or the backlog.
 ---
 
 # gh-list-open-issues

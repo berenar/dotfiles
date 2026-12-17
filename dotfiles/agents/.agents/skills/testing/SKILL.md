@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Rules for writing, running, and fixing tests. Invoke automatically whenever the user asks to write a test, add a test, fix a test, run tests, debug a failing test, check test coverage, or whenever the task involves touching files matching *.test.*, *.spec.*, __tests__/, or test/ directories.
+description: Rules for tests. Use when you write, fix or run tests, or touch *.test.*, *.spec.* or __tests__ files.
 ---
 
 ## Testing rules

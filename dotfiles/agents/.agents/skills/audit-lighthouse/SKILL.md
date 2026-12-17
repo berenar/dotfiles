@@ -1,6 +1,6 @@
 ---
 name: audit-lighthouse
-description: Audit the Lighthouse scores (performance, accessibility, best practices, SEO) of a frontend web project and suggest ranked, code-specific fixes. Later, on request, loop fixes until each category reaches a target score. Use when the user says "lighthouse", "audit lighthouse", "lighthouse score", "pagespeed", "core web vitals", "improve the performance score", or "loop improvements until score X".
+description: Audit Lighthouse scores and suggest or loop fixes. Use for "lighthouse", "pagespeed" or "core web vitals".
 ---
 
 # Audit Lighthouse scores

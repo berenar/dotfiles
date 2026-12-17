@@ -1,6 +1,6 @@
 ---
 name: a11y
-description: Run a comprehensive accessibility audit on a web project using axe-core (runtime browser scanning) and/or eslint-plugin-jsx-a11y (static analysis). Use when the user says "run accessibility scan", "a11y audit", "check accessibility", "WCAG compliance", or invokes /a11y or /accessibility.
+description: Accessibility audit of a web project (axe-core, eslint-plugin-jsx-a11y). Use for "a11y audit", "check accessibility" or WCAG.
 ---
 
 # Accessibility Audit Skill
