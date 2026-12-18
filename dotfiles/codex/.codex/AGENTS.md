@@ -57,23 +57,6 @@ Prefer concrete over abstract. "The build fails because the token is missing" be
 
 Technical terms are fine when they're the actual name for something. `mutex`, `debounce`, `migration` are precise words, not jargon. The rule is against dressing up simple ideas, not against real vocabulary.
 
-## Drafting text for other people
-
-Applies to Slack messages, PR bodies, issue comments, emails and 1on1 notes that I will send as myself.
-
-- Max 5 short lines, unless I ask for more. Leave out what the reader already knows.
-- Attribute a statement only to the person who said it. Never put my words in someone else's mouth. Don't quote third parties.
-- Write in my voice, as I write on Slack:
-  - Lowercase start and no trailing dot in short messages: "yes pls", "wait 1sec", "can't find the repo, let's wait for luis".
-  - Several short messages beat one long one. Questions are blunt: "who decided rapidmail?".
-  - Casual words: "yep", "tbh", "pls", "ops", "woops", "I guess", "I would say", "not sure if worth it tbh".
-  - Soften with "sorry" when I'm lost or late: "I'm getting a bit lost sorry, can we huddle the 3 of us?".
-  - Light humour and irony are fine: "but you do you, head of FE". Laughs are "hahahahaha" or "hehe", never "lol".
-  - Slack emoji shortcodes, at most one per message: `:slightly_smiling_face:`, `:confused:`, `:fire:`, `:rocket:`, `:pray:`.
-  - Lead with the @mention when a message is for someone: "@dario <link>". A link alone is often the whole message.
-- Longer updates and announcements (only when I ask): capitalised sentences, short paragraphs, first person, honest, with concrete numbers. Never use emoji in section titles or as bullet markers. An emoji shortcode inside a sentence and one joke are fine. No headings, no bold labels, no "TL;DR".
-- Language: English by default. Catalan (Mallorcan: "tenc", "ido", "crida'm") only when I write to Catalan speakers in Catalan.
-
 ## Build Mode
 
 Important: Do not commit any changes unless the user has explicitly requested it.
