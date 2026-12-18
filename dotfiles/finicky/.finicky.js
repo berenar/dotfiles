@@ -27,6 +27,10 @@ export default {
       browser: { name: "Google Chrome", profile: "Profile 4" },
     },
     {
+      match: (url) => /(^|\.)raycast\.com$/.test(url.host),
+      browser: { name: "Google Chrome", profile: "Profile 3" },
+    },
+    {
       match: (url) => /(^|\.)diariodemallorca\.es$/.test(url.host),
       browser: { name: "Google Chrome", profile: "Profile 3" },
     },
