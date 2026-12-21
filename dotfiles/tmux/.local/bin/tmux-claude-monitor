@@ -14,7 +14,7 @@
 #   --controller              reconcile loop + legend (runs as the monitor window's pane)
 #   --mirror ID               per-tile capture loop for source pane ID
 #   --jump                    switch to the focused tile's real session
-#   --open-window SESS [WIN]  jump straight to a session/window (used by the xbar dropdown)
+#   --open-window SESS [WIN]  jump straight to a session/window
 
 export PATH="/opt/homebrew/bin:$PATH"
 
@@ -258,9 +258,8 @@ open_monitor() {
   fi
 }
 
-# Open (or switch to) the given session and land on the given window, e.g.
-# from the xbar dropdown, where each waiting entry links here with its
-# session name and window id. Prefers redirecting an already-attached
+# Open (or switch to) the given session and land on the given window.
+# Prefers redirecting an already-attached
 # client (so it reuses the existing kitty window) and only falls back to
 # spawning a new kitty window when nothing is attached at all.
 open_window() {

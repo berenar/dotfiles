@@ -12,8 +12,8 @@
 # focused client now has on screen, so any "the window is now visible" transition
 # dismisses the alert. Kept bash 3.2 compatible: tmux run-shell uses system bash.
 #
-# Only focused clients count: a background switch-client (e.g. an xbar click while
-# you're in another app) must not pre-clear an alert for a window you haven't
+# Only focused clients count: a background switch-client (e.g. from another app)
+# must not pre-clear an alert for a window you haven't
 # actually looked at yet -- it clears once kitty comes back to the foreground.
 
 tmux list-clients -F '#{client_flags}|#{window_id}' 2>/dev/null |

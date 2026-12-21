@@ -1,8 +1,8 @@
-# Claude Code ↔ tmux ↔ xbar monitoring
+# Claude Code ↔ tmux monitoring
 
 A small system that surfaces, at a glance, which Claude Code sessions are
 **thinking** and which are **waiting for input**, across every tmux window — in
-the tmux status bar, a tiled live monitor, and the macOS menu bar (xbar).
+the tmux status bar and a tiled live monitor.
 
 ## How it works, in one picture
 
@@ -13,8 +13,8 @@ Claude Code hooks            tmux window options              consumers
 UserPromptSubmit ─┐          @claude_running          ┌─► window-status colour (amber)
 Stop / Notif.  ───┤  set/    (thinking)               ├─► session switcher badges
 SessionStart ─────┘  clear   @claude_waiting_unfocused ├─► tmux-claude-monitor tiles
-                             window_bell_flag (native) ├─► xbar menu-bar glyph ✻
-                             (waiting for input)       └─► prefix+Enter jump (no display)
+                             window_bell_flag (native) └─► prefix+Enter jump (no display)
+                             (waiting for input)
 ```
 
 The **only shared state is a set of per-window tmux options.** Claude Code hooks
@@ -79,104 +79,22 @@ main-session activity in a live pane" guard — skips non-tmux contexts), `read_
 
 | Consumer | File | What it does |
 | --- | --- | --- |
-| **xbar menu-bar plugin** | `dotfiles/xbar/Library/Application Support/xbar/plugins/claude-code.1s.sh` | menu-bar `✻` glyph + dropdown of waiting sessions + per-account usage |
 | **Live monitor** | `dotfiles/tmux/.local/bin/tmux-claude-monitor` | tiled tmux view mirroring every active Claude pane, colour-coded by state |
-| **Alert jump shortcut** | `dotfiles/tmux/.local/bin/tmux-alert-indicator` | `prefix+Enter` jumps to the most-recently-alerted window; no longer displayed (redundant with the always-visible xbar glyph) |
+| **Alert jump shortcut** | `dotfiles/tmux/.local/bin/tmux-alert-indicator` | `prefix+Enter` jumps to the most-recently-alerted window |
 | **Window-tab colour** | `dotfiles/tmux/.local/bin/tmux-claude-window-style` | amber window name while `@claude_running` is set |
 | **Session switcher** | `dotfiles/tmux/.local/bin/tmux-session-switcher` | marks sessions that have a running Claude |
-
-### xbar plugin (`claude-code.1s.sh`)
-
-Refreshes every 1s (the `.1s.` in the filename). Cheap: each tick is just a
-`tmux list-windows` query plus a cache-freshness `stat` — the usage lookup
-(keychain + network) only fires when its own 60s cache is stale.
-
-- **Menu-bar glyph:** always shows `✻`.
-  - orange `#EC5F36` when ≥1 session is waiting for input;
-  - light grey `#E8EFF4` (`IDLE_COLOR`) when none are — the item stays visible so
-    the usage dropdown is always reachable.
-  - (The `✻` glyph is a dingbat macOS renders from a fixed-weight symbol font, so
-    the `font=` weight is ignored — it can't be made bold.)
-- **Dropdown, waiting sessions:** one clickable row per waiting window
-  (`session : window waiting for input`). Clicking runs
-  `tmux-claude-monitor --open-window <session> <window_id>`, which jumps straight
-  to that exact window (and clears `@claude_waiting_unfocused`, see below).
-- **Dropdown, usage:** per-account 5-hour + 7-day Claude usage. Accounts are
-  listed in `USAGE_ACCOUNTS` as `label:config-dir[:flag]`. The OAuth token is read
-  from the macOS keychain (service name derived from a sha256 of the config dir),
-  and `/api/oauth/usage` is queried. Results cache in
-  `~/.cache/claude-usage-xbar` for `USAGE_TTL` (60s). A `:unlimited` flag skips
-  the lookup and just prints `unlimited`.
-- **Global hotkey:** `dotfiles/raycast/.local/bin/open-claude-alerts-menu.sh` is
-  a Raycast script command that opens the dropdown from anywhere, without
-  touching the mouse:
-  ```sh
-  osascript -e 'tell application "System Events" to tell process "xbar" to click menu bar item 1 of menu bar 2' >/dev/null 2>&1
-  ```
-  This is the standard AppleScript idiom for clicking a menu-bar-extra (`menu bar
-  2` is the system status bar, as opposed to `menu bar 1`, an app's own menu bar);
-  it only targets item 1 because xbar currently runs a single plugin. `click`'s
-  AppleScript return value (the clicked element's object reference) is discarded
-  with `>/dev/null 2>&1` — otherwise it leaks through Raycast's `silent` mode as
-  visible output. Needs Accessibility permission granted to whatever runs it
-  (Raycast, or Terminal if invoked directly). The `.sh` extension is required —
-  Raycast's script-command scanner uses it to pick the interpreter and silently
-  ignores extension-less files. To wire up a hotkey: Raycast Preferences →
-  Extensions → Script Commands → add a script directory → assign a hotkey to
-  "Open Claude Alerts Menu". Point the directory at the real repo path
-  (`~/dotfiles/dotfiles/raycast/.local/bin`), not `~/.local/bin` — Raycast's
-  directory scan does not reliably follow the stow symlinks living there.
-  No explicit refresh is triggered before opening: the plugin's own 1s cadence
-  keeps data fresh enough, and forcing a refresh via xbar's `refreshPlugin` URL
-  scheme (or the dropdown's *Refresh* item) always flashes a grey "Updating…"
-  placeholder first — a hardcoded, intentional xbar behaviour for any
-  externally-triggered refresh (matryer/xbar#545, #331), never silent. A
-  plugin's own scheduled tick doesn't go through that path, so it's the only
-  way to get fresh data with no visible flicker.
-- **Detection query:**
-  ```sh
-  tmux list-windows -a -F '#{window_bell_flag}|#{@claude_waiting_unfocused}|…' \
-    | awk -F'|' '$1=="1" || $2=="1"'
-  ```
-
-### Menu-bar presence follows kitty (`xbar-follow-kitty`)
-
-The glyph should only occupy menu-bar space while the terminal is open — quit
-kitty (tmux keeps running in the background) and it goes away; reopen kitty and
-it comes back within ~5s.
-
-xbar has **no way for a plugin to hide its own item**: a plugin that prints
-nothing keeps its menu-bar slot (verified), and there is no URL scheme to disable
-a plugin. So the presence is controlled at the app level — `claude-code.1s.sh` is
-the only plugin installed, so xbar's lifetime *is* the icon's lifetime.
-
-`dotfiles/xbar/.local/bin/xbar-follow-kitty` does one pass: `pgrep -qx kitty` →
-`open -ga xbar`, else quit xbar (AppleScript `quit`, falling back to `pkill -x`
-in case Automation permission is missing — a background launchd job never gets a
-TCC prompt). No daemon: `com.berenar.xbar-follow-kitty.plist`
-(`dotfiles/xbar/Library/LaunchAgents/`) re-runs it every 5s via `StartInterval`.
-`--on` / `--off` force either state manually.
-
-Load it after stowing:
-
-```sh
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.berenar.xbar-follow-kitty.plist
-```
-
-xbar is also a login item; if kitty isn't running at login the agent quits it
-again within 5s.
 
 ### Live monitor (`tmux-claude-monitor`)
 
 `prefix + M` opens/attaches a `claude-monitor` tmux session; `prefix + G` jumps
 from the focused tile to its real session. It hand-tiles one mirror pane per
 active Claude window, with a coloured border: amber = thinking, red = waiting.
-Idle Claude sessions are omitted. `--open-window` (used by the xbar dropdown)
-jumps to a session/window, reusing the current kitty client when possible or
-spawning a new kitty window otherwise. When it reuses an existing client it also
-runs `open -a kitty` to bring the terminal to the foreground: `switch-client`
-alone redirects the tmux client but leaves kitty backgrounded, so without it the
-click would silently switch to a window you can't see.
+Idle Claude sessions are omitted. `--open-window` jumps to a session/window,
+reusing the current kitty client when possible or spawning a new kitty window
+otherwise. When it reuses an existing client it also runs `open -a kitty` to
+bring the terminal to the foreground: `switch-client` alone redirects the tmux
+client but leaves kitty backgrounded, so without it the jump would silently
+switch to a window you can't see.
 
 ## Lifecycle of a "waiting for input" alert
 
@@ -198,14 +116,13 @@ Cleared when:
                                client-session-changed / client-attached (any in-tmux
                                navigation that brings the window on screen)
                              → pane-focus-in hook, on kitty regaining macOS focus
-                             → clicking the xbar entry (open_window, belt-and-suspenders)
 ```
 
 ### The stuck-alert bug (fixed)
 
 `@claude_waiting_unfocused` is a plain window option — unlike the native bell
-flag, tmux does **not** auto-clear it on view. It stuck around and its xbar entry
-lingered "since yesterday", with clicking never dismissing it.
+flag, tmux does **not** auto-clear it on view. It stuck around and lingered
+"since yesterday".
 
 The fix took two rounds:
 
@@ -229,10 +146,10 @@ set-hook -g client-attached "run-shell -b '$HOME/.local/bin/tmux-clear-claude-al
 
 `tmux-clear-claude-alert` clears `@claude_waiting_unfocused` on whatever window
 each **focused** client currently has on screen. It only touches focused clients
-so a background `switch-client` (e.g. an xbar click while you're in another app)
-doesn't pre-clear a window you haven't actually looked at — that clears once kitty
-returns to the foreground (`pane-focus-in`). `open_window()` keeps its own
-explicit clear as a belt-and-suspenders path for the xbar dropdown.
+so a background `switch-client` while you're in another app doesn't pre-clear a
+window you haven't actually looked at — that clears once kitty returns to the
+foreground (`pane-focus-in`). `open_window()` keeps its own explicit clear as a
+belt-and-suspenders path.
 
 Between them these cover every way a window reaches the screen: switch windows
 (`session-window-changed`), switch sessions (`client-session-changed`), attach a
@@ -254,16 +171,10 @@ dotfiles/tmux/
   .tmux.conf                        focus-events, alert-clear hooks, keybinds (M/G), status bar
   .local/bin/
     tmux-claude-monitor             tiled live monitor + --open-window / --jump
-    tmux-alert-indicator            --goto (prefix+Enter), no display -- redundant with the always-visible xbar glyph
+    tmux-alert-indicator            --goto (prefix+Enter), no display
     tmux-clear-claude-alert         clears @claude_waiting_unfocused on the focused client's on-screen window (hooks)
     tmux-claude-window-style        amber window name while @claude_running
     tmux-session-switcher           session picker, flags running Claude sessions
-
-dotfiles/xbar/Library/Application Support/xbar/plugins/
-  claude-code.1s.sh                 menu-bar glyph + waiting dropdown + per-account usage
-
-dotfiles/raycast/.local/bin/
-  open-claude-alerts-menu.sh        Raycast script command: opens the xbar dropdown via a global hotkey
 ```
 
 ## Gotchas
@@ -272,23 +183,12 @@ dotfiles/raycast/.local/bin/
   `is_kitty_frontmost` does the frontmost detection (`lsappinfo front` /
   `lsappinfo info -only name`, matching `"kitty"`) for `flag-tmux-window.sh` and
   `play-sound-if-unfocused.sh`. `tmux-claude-monitor` spawns `kitty` windows and
-  runs `open -a kitty` to raise it on an xbar click. Switching terminals means
-  updating both.
+  runs `open -a kitty` to raise it. Switching terminals means updating both.
 - **Subagents and background agents never alert** — `helpers.sh` filters
   `/subagents/` transcripts and sessions with `pendingBackgroundAgentCount ≥ 1`.
 - **Hooks are `async`** (except `play-sound-if-unfocused.sh`, which is
   synchronous) — they must never block; all guards `exit 0` cheaply when not
   applicable.
-- **xbar refresh cadence** is encoded in the filename (`.1s.`). Rename to change
-  it. Don't try to change it dynamically by renaming the file at runtime while
-  xbar is running — a known xbar bug can leave it stuck showing "Updating…"
-  forever (matryer/xbar#332); rename it, then relaunch xbar.
-- **Forcing a refresh via xbar's `refreshPlugin` URL scheme (or the dropdown's
-  *Refresh* item) always shows a grey "Updating…" placeholder first** — this is
-  hardcoded and intentional (matryer/xbar#545, #331), never silent, regardless
-  of how fast the underlying script runs. Only a plugin's own scheduled tick is
-  silent, which is why freshness here is solved with a fast native interval
-  rather than an explicit refresh trigger.
 - **Reloading tmux config** (`prefix + r`) re-registers the alert-clear hooks; a
   stuck flag from before the fix clears the next time you view its window, or
   immediately with `tmux set-option -uw -t <window_id> @claude_waiting_unfocused`.
