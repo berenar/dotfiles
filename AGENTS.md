@@ -67,7 +67,7 @@ the home directory layout.
 
 ### Current Packages
 
-agents, claude, codex, finicky, git, kitty, lazydocker, lazygit, nvim, nvim-reaper, opencode, raycast, ssh, tmux, zshrc
+agents, claude, codex, finicky, git, kitty, lazydocker, lazygit, nvim, opencode, raycast, ssh, tmux, zshrc
 
 ### Adding New Dotfiles
 
