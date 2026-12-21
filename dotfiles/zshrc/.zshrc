@@ -14,16 +14,13 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 
 ################################### PATH EXPORTS ###################################
 
-export PATH=/usr/local/bin:$PATH
-export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/tools
-export PATH=$PATH:$ANDROID_HOME/tools/bin
-export PATH=$PATH:$ANDROID_HOME/platform-tools
-export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
-export PATH=$PATH:$ANDROID_SDK_ROOT/emulator
-export PATH=$PATH:$ANDROID_SDK_ROOT/platform-tools
-export PATH="$PATH:/Users/berenar/development/flutter/bin"
-export PATH=/Users/berenar/.opencode/bin:$PATH
+typeset -U path PATH
+path=(
+  "$HOME/.opencode/bin" /usr/local/bin
+  "$path[@]" /opt/homebrew/bin /opt/homebrew/sbin
+  "$ANDROID_HOME"/{emulator,tools,tools/bin,platform-tools,cmdline-tools/latest/bin}
+  "$HOME/Development/flutter/bin"
+)
 
 ################################### CUSTOM VARIABLES ###############################
 
@@ -240,9 +237,5 @@ eval "$(zoxide init zsh)"
 # Added by Antigravity
 export PATH="/Users/berenar/.antigravity/antigravity/bin:$PATH"
 # pnpm
-export PNPM_HOME="/Users/berenar/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
+export PNPM_HOME="$HOME/Library/pnpm"
+path=("$PNPM_HOME/bin" "$path[@]")
