@@ -38,7 +38,7 @@ unsetopt share_history
 
 ################################### PROMPT #########################################
 
-PROMPT='%F{140}$(print -P %~)%F{blue} $(git_branch_name)%F{yellow} $(git_tag)%F{reset}'
+PROMPT='%F{140}%~%F{blue} $(git_branch_name)%F{yellow} $(git_tag)%F{reset}'
 
 ################################### COMPLETION #####################################
 
@@ -118,8 +118,9 @@ mkcdir() {
     cd -P -- "$1"
 }
 
+zmodload zsh/datetime
 precmd() {
-  cdate=$(date +'%d-%m-%Y')
+  strftime -s cdate '%d-%m-%Y' "$EPOCHSECONDS"
 }
 
 gclone_cd() {
@@ -127,25 +128,19 @@ gclone_cd() {
 }
 
 git_branch_name() {
-  branch=$(git symbolic-ref HEAD --quiet 2>/dev/null | awk 'BEGIN{FS="heads/"} {print $NF}')
-  if [[ $branch == "" ]]; then
-    head=$(git rev-parse --short HEAD 2>/dev/null)
-    if [[ $head == "" ]]; then
-    else
-      echo '(detached '$head')'
-    fi
-  else
-    echo '('$branch')'
+  local branch head
+  if branch=$(git symbolic-ref --quiet HEAD 2>/dev/null); then
+    branch=${branch#refs/heads/}
+    print -r -- "(${branch//\%/%%})"
+  elif head=$(git rev-parse --short HEAD 2>/dev/null); then
+    print -r -- "(detached $head)"
   fi
 }
 
 git_tag() {
-  tag=$(git tag --points-at 2>/dev/null)
-  if [[ $tag == "" ]]; then
-    :
-  else
-    echo '#('$tag')'
-  fi
+  local tags
+  tags=$(git tag --points-at HEAD 2>/dev/null)
+  [[ -n $tags ]] && print -r -- "#(${tags//\%/%%})"
 }
 
 function cd_up() {
