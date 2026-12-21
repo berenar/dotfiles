@@ -52,9 +52,6 @@ if [ -e "$HOME/.ssh/config" ]; then
 fi
 chmod 700 "$HOME/.ssh" 2>/dev/null || true
 
-log "Restarting tmux server (if running)"
-tmux kill-server 2>/dev/null || true
-
 log "Applying macOS defaults"
 bash "$REPO_DIR/scripts/macos-config.sh"
 
