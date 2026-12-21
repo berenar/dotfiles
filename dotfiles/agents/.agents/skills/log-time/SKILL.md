@@ -86,6 +86,8 @@ After approval, spawn one sonnet subagent. Give it the approved entries only.
 
 Main relays the result to the user.
 
+Then main opens the logged days in MVST OS, so the user can check them: `open "https://os.mvst.co/timesheet?view=day&date=YYYY-MM-DD"`. For a range of more than one day, open the week view once per week instead: `open "https://os.mvst.co/timesheet?view=week&date=<Monday>"`. Put the links in the reply too.
+
 ## 6. Learn
 
 Details and rules are in [references/learned.md](references/learned.md). Steps:
