@@ -37,7 +37,7 @@ PR template (if any):
    - Don't mention tests: no tests added or removed, test files, test counts, test results or test helpers. If the template has test checklist items, tick or leave them as the template wrote them, with no extra detail.
    - Avoid file-by-file changelogs, implementation diaries, and generic validation claims.
    - Link the Linear ticket (full URL) if there is one, or if the repo references tickets in its PRs.
-6. Preview the title and body to the user. Ask for explicit confirmation to create the draft PR, push the branch if needed, and commit and push scoped CI fixes on that PR branch. Only include the CI fix authorization if the user wants automatic repairs. Wait for confirmation before creating or pushing anything.
+6. If the user's request already says to push, open or create the PR, or deploy, that request is the confirmation: show the title and body, then go on without asking. It covers creating the PR, pushing the branch, and the scoped CI repair loop. Otherwise, preview the title and body and ask for confirmation to create the draft PR, push the branch if needed, and commit and push scoped CI fixes on that PR branch. Wait for that confirmation before creating or pushing anything.
 7. Pass the body via HEREDOC to preserve formatting:
    ```
    gh pr create --draft --title "..." --body "$(cat <<'EOF'
@@ -96,5 +96,5 @@ Write for a reviewer who skims and doesn't know the internals of the change.
 ## Rules
 
 - NEVER describe tests in the PR body. The diff shows them, and reviewers don't need them summarised.
-- NEVER run `gh pr create`, `git commit`, or `git push` without explicit user confirmation covering that action. Confirmation for the scoped CI repair loop can be given once in step 6.
+- NEVER run `gh pr create`, `git commit`, or `git push` unless the user asked for that action. A request that says push, open or create the PR, or deploy counts as the confirmation (see step 6). Do not ask again.
 - NEVER force-push to a shared branch without explicit user confirmation.
