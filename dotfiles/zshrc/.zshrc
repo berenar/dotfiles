@@ -44,7 +44,7 @@ compinit
 
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
-source <(carapace _carapace)
+(( $+commands[carapace] )) && source <(carapace _carapace)
 
 ################################### KEY BINDINGS ###################################
 
@@ -229,7 +229,7 @@ fi
 
 ################################### ZOXIDE #########################################
 
-eval "$(zoxide init zsh)"
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 
 # bun completions
 [ -s "/Users/berenar/.bun/_bun" ] && source "/Users/berenar/.bun/_bun"
