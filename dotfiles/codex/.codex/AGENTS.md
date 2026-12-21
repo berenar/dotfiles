@@ -63,6 +63,10 @@ Important: Do not commit any changes unless the user has explicitly requested it
 Important: Do not push any changes unless the user has explicitly requested it. A message that says "push", "open a pr", "create a pr" or "deploy" is the request and the confirmation. Do not ask again.
 When the user asks to commit WIP changes, invoke the `commit` skill before staging or committing.
 
+### Check UI work in a browser
+
+Before you say a UI change is done, or give me a local or preview URL, open the page with `agent-browser`. Click through the changed flow and check the console for errors. Fix the errors before you report.
+
 ### Working tree vs worktree
 
 Before you change files for a new task, run `git status`.
