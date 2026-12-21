@@ -19,11 +19,9 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 require_live_tmux_pane || exit 0
 
-INPUT=$(read_hook_input)
-
-is_main_session_hook "$INPUT" || exit 0
-
-has_pending_background_agents "$INPUT" && exit 0
+transcript=$(main_session_transcript) || exit 0
+set_window_activity_flag @claude_running off
+has_pending_background_agents "$transcript" && exit 0
 
 INFO=$(tmux display-message -p -t "$TMUX_PANE" '#{window_active} #{session_attached} #{pane_tty}' 2>/dev/null || true)
 [ -z "$INFO" ] && exit 0
