@@ -1,9 +1,5 @@
 ## Clean Code
 
-These rules add to the global coding preferences. They do not repeat them:
-no comments, early returns, no nested ternaries, descriptive names, SOLID,
-`const` only, named imports, no `any`, async/await. Those still apply.
-
 ### Scope: no boy scout rule
 
 Apply these rules only to code you write or change for the current task.
