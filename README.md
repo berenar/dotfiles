@@ -17,6 +17,8 @@ bash ~/dotfiles/scripts/bootstrap.sh
 
 The bootstrap script installs Homebrew (if missing), runs `brew bundle`, stows every package, fixes `~/.ssh/config` permissions, restarts the tmux server, and applies macOS defaults.
 
+Zsh selects installed Node versions from the nearest `.nvmrc`. If a version is missing, review the file and run `nvm install` in the project.
+
 ## Requirements
 
 - [Homebrew](https://brew.sh/) for managing packages.
