@@ -15,7 +15,13 @@ git clone git@github.com:berenar/dotfiles.git ~/dotfiles
 bash ~/dotfiles/scripts/bootstrap.sh
 ```
 
-The bootstrap script installs Homebrew (if missing), runs `brew bundle`, stows every package, fixes `~/.ssh/config` permissions, restarts the tmux server, and applies macOS defaults.
+The bootstrap script installs Homebrew (if missing), runs `brew bundle`, stows every package, fixes `~/.ssh/config` permissions, preserves running tmux sessions, and applies macOS defaults.
+
+On a fresh install, bootstrap links individual files inside `~/.ssh`, `~/.claude`, and `~/.codex`. Existing directory symlinks are left in place. Move conflicting files in `~/.claude-mvst` aside before rerunning bootstrap.
+
+Zsh selects installed Node versions from the nearest `.nvmrc`. If a version is missing, review the file and run `nvm install` in the project.
+
+Run `python3 -B -m unittest discover -s tests` with GNU Stow installed to check bootstrap and zsh in temporary home directories.
 
 ## Requirements
 

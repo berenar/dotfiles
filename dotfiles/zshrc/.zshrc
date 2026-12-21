@@ -14,16 +14,13 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 
 ################################### PATH EXPORTS ###################################
 
-export PATH=/usr/local/bin:$PATH
-export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/tools
-export PATH=$PATH:$ANDROID_HOME/tools/bin
-export PATH=$PATH:$ANDROID_HOME/platform-tools
-export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
-export PATH=$PATH:$ANDROID_SDK_ROOT/emulator
-export PATH=$PATH:$ANDROID_SDK_ROOT/platform-tools
-export PATH="$PATH:/Users/berenar/development/flutter/bin"
-export PATH=/Users/berenar/.opencode/bin:$PATH
+typeset -U path PATH
+path=(
+  "$HOME/.opencode/bin" /usr/local/bin
+  "$path[@]" /opt/homebrew/bin /opt/homebrew/sbin
+  "$ANDROID_HOME"/{emulator,tools,tools/bin,platform-tools,cmdline-tools/latest/bin}
+  "$HOME/Development/flutter/bin"
+)
 
 ################################### CUSTOM VARIABLES ###############################
 
@@ -38,7 +35,7 @@ unsetopt share_history
 
 ################################### PROMPT #########################################
 
-PROMPT='%F{140}$(print -P %~)%F{blue} $(git_branch_name)%F{yellow} $(git_tag)%F{reset}'
+PROMPT='%F{140}%~%F{blue} $(git_branch_name)%F{yellow} $(git_tag)%F{reset}'
 
 ################################### COMPLETION #####################################
 
@@ -47,7 +44,7 @@ compinit
 
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
-source <(carapace _carapace)
+(( $+commands[carapace] )) && source <(carapace _carapace)
 
 ################################### KEY BINDINGS ###################################
 
@@ -71,8 +68,8 @@ bindkey "^[[B" history-beginning-search-forward-end
 alias 'cd..'='cd_up'
 alias o="opencode"
 alias a="opencode --continue"
-alias claude="CLAUDE_CONFIG_DIR=~/.claude-mvst /Users/berenar/.local/bin/claude"
-alias claude-mvst="CLAUDE_CONFIG_DIR=~/.claude-mvst /Users/berenar/.local/bin/claude"
+alias claude="CLAUDE_CONFIG_DIR=~/.claude-mvst $HOME/.local/bin/claude"
+alias claude-mvst="CLAUDE_CONFIG_DIR=~/.claude-mvst $HOME/.local/bin/claude"
 alias ccusage-mvst="CLAUDE_CONFIG_DIR=$HOME/.claude-mvst npx ccusage@latest claude"
 alias t="tmux a"
 alias l="lazygit"
@@ -106,10 +103,10 @@ alias gcan="gca --no-edit"
 alias gm="g merge"
 alias gu="g reset --soft HEAD~1"
 alias gph="g push"
-alias gpr=git_open_pr
+alias gpr="gh pr view --web"
 
 # SSH
-alias raspberri="ssh -i /Users/berenar/.ssh/raspberri.pem berenar@raspberrypizero2w.local"
+alias raspberri="ssh -i $HOME/.ssh/raspberri.pem berenar@raspberrypizero2w.local"
 
 ################################### FUNCTIONS ######################################
 
@@ -118,8 +115,9 @@ mkcdir() {
     cd -P -- "$1"
 }
 
+zmodload zsh/datetime
 precmd() {
-  cdate=$(date +'%d-%m-%Y')
+  strftime -s cdate '%d-%m-%Y' "$EPOCHSECONDS"
 }
 
 gclone_cd() {
@@ -127,29 +125,28 @@ gclone_cd() {
 }
 
 git_branch_name() {
-  branch=$(git symbolic-ref HEAD --quiet 2>/dev/null | awk 'BEGIN{FS="heads/"} {print $NF}')
-  if [[ $branch == "" ]]; then
-    head=$(git rev-parse --short HEAD 2>/dev/null)
-    if [[ $head == "" ]]; then
-    else
-      echo '(detached '$head')'
-    fi
-  else
-    echo '('$branch')'
+  local branch head
+  if branch=$(git symbolic-ref --quiet HEAD 2>/dev/null); then
+    branch=${branch#refs/heads/}
+    print -r -- "(${branch//\%/%%})"
+  elif head=$(git rev-parse --short HEAD 2>/dev/null); then
+    print -r -- "(detached $head)"
   fi
 }
 
 git_tag() {
-  tag=$(git tag --points-at 2>/dev/null)
-  if [[ $tag == "" ]]; then
-    :
-  else
-    echo '#('$tag')'
-  fi
+  local tags
+  tags=$(git tag --points-at HEAD 2>/dev/null)
+  [[ -n $tags ]] && print -r -- "#(${tags//\%/%%})"
 }
 
 function cd_up() {
-  cd $(printf "%0.s../" $(seq 1 $1))
+  local levels=${1-1} destination=$PWD
+  [[ $levels == <1-> && $# -le 1 ]] || return 1
+  while [[ $destination != / ]] && (( levels-- )); do
+    destination=${destination:h}
+  done
+  cd -- "$destination"
 }
 
 function vpn-connect {
@@ -190,30 +187,45 @@ export PATH="$HOME/.local/bin:$PATH"
 
 ################################### NVM ############################################
 
-export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
+export NVM_DIR="$HOME/.nvm"
+[[ -n $XDG_CONFIG_HOME ]] && NVM_DIR="$XDG_CONFIG_HOME/nvm"
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+  if [[ $NVM_BIN == "$NVM_DIR"/versions/node/*/bin && $commands[node] == "$NVM_BIN/node" ]]; then
+    source "$NVM_DIR/nvm.sh" --no-use
+  else
+    source "$NVM_DIR/nvm.sh"
+  fi
+elif [[ -s /opt/homebrew/opt/nvm/nvm.sh ]]; then
+  source /opt/homebrew/opt/nvm/nvm.sh
+fi
 
-if typeset -f nvm_find_nvmrc > /dev/null; then
-  autoload -U add-zsh-hook
+if (( $+functions[nvm_find_nvmrc] )); then
+  autoload -Uz add-zsh-hook
 
   load-nvmrc() {
-    local nvmrc_path
-    nvmrc_path="$(nvm_find_nvmrc)"
+    local dir=$PWD
+    while [[ $dir != / && ! -f $dir/.nvmrc ]]; do
+      dir=${dir:h}
+    done
 
-    if [ -n "$nvmrc_path" ]; then
-      local nvmrc_node_version
-      nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
-
-      if [ "$nvmrc_node_version" = "N/A" ]; then
-        nvm install
-      elif [ "$nvmrc_node_version" != "$(nvm version)" ]; then
-        nvm use
-      fi
-    elif [ -n "$(PWD=$OLDPWD nvm_find_nvmrc)" ] && [ "$(nvm version)" != "$(nvm version default)" ]; then
-      echo "Reverting to nvm default version"
+    if [[ ! -f $dir/.nvmrc ]]; then
+      [[ -n $active_nvmrc ]] || return 0
+      unset active_nvmrc active_nvm_version active_nvm_bin
       nvm use default
+      return
     fi
+
+    local requested=$(<"$dir/.nvmrc")
+    if [[ $active_nvmrc == "$dir" && $active_nvm_version == "$requested" && $active_nvm_bin == "$NVM_BIN" ]]; then
+      return 0
+    fi
+    if ! nvm use --silent; then
+      print -u2 "Cannot activate $dir/.nvmrc. Run nvm install if the version is missing."
+      return 1
+    fi
+    active_nvmrc=$dir
+    active_nvm_version=$requested
+    active_nvm_bin=$NVM_BIN
   }
 
   add-zsh-hook chpwd load-nvmrc
@@ -222,17 +234,13 @@ fi
 
 ################################### ZOXIDE #########################################
 
-eval "$(zoxide init zsh)"
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 
 # bun completions
-[ -s "/Users/berenar/.bun/_bun" ] && source "/Users/berenar/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # Added by Antigravity
-export PATH="/Users/berenar/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 # pnpm
-export PNPM_HOME="/Users/berenar/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
+export PNPM_HOME="$HOME/Library/pnpm"
+path=("$PNPM_HOME/bin" "$path[@]")

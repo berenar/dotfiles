@@ -135,7 +135,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/dotfiles/dotfiles/claude/.claude/hooks/restore-delegate-mode.sh",
+            "command": "$HOME/.claude/hooks/restore-delegate-mode.sh",
             "timeout": 10
           }
         ]
@@ -157,11 +157,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.claude/hooks/set-claude-running.sh off",
-            "async": true
-          },
-          {
-            "type": "command",
             "command": "$HOME/.claude/hooks/flag-tmux-window.sh",
             "async": true
           }
@@ -172,11 +167,6 @@
       {
         "matcher": "permission_prompt|idle_prompt|elicitation_dialog",
         "hooks": [
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/set-claude-running.sh off",
-            "async": true
-          },
           {
             "type": "command",
             "command": "$HOME/.claude/hooks/flag-tmux-window.sh",

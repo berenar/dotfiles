@@ -25,7 +25,7 @@ and there is no daemon — every consumer just reads tmux window flags on demand
 
 | Flag | Meaning | Set by | Cleared by |
 | --- | --- | --- | --- |
-| `@claude_running` | Claude is actively responding ("thinking") | `set-claude-running.sh on` (UserPromptSubmit) | `set-claude-running.sh off` (Stop / Notification / SessionStart) |
+| `@claude_running` | Claude is actively responding ("thinking") | `set-claude-running.sh on` (UserPromptSubmit) | `flag-tmux-window.sh` (Stop / Notification) or `set-claude-running.sh off` (SessionStart) |
 | `window_bell_flag` | Waiting for input — window is **not** the current one | native tmux bell from `flag-tmux-window.sh` | tmux itself, automatically, when the window is viewed |
 | `@claude_waiting_unfocused` | Waiting for input — window **is** current + attached, but kitty isn't frontmost | `flag-tmux-window.sh` | next `UserPromptSubmit`; **or** the moment the window comes into view — `tmux-clear-claude-alert` (wired to `session-window-changed` / `client-session-changed` / `client-attached`) for in-tmux navigation, plus the `pane-focus-in` hook for kitty regaining macOS focus |
 
@@ -39,16 +39,13 @@ exactly like a bell.
 
 ## Producers — the Claude Code hooks
 
-Wired in `dotfiles/claude/.claude/settings.json`. All are `async` so they never
-block the session — the one exception is the `Notification` →
-`play-sound-if-unfocused.sh` hook, which is **not** marked `async` (it runs
-synchronously and blocks on `afplay`).
+These tmux hooks run asynchronously from `dotfiles/claude/.claude/settings.json`.
 
 | Hook event | Script | Effect |
 | --- | --- | --- |
 | `UserPromptSubmit` | `set-claude-running.sh on` | set `@claude_running`; clear `@claude_waiting_unfocused` (you're engaging with this window again) |
-| `Stop` | `set-claude-running.sh off` + `flag-tmux-window.sh` | clear `@claude_running`; raise the waiting alert |
-| `Notification` (`permission_prompt\|idle_prompt\|elicitation_dialog`) | `set-claude-running.sh off` + `flag-tmux-window.sh` (+ `play-sound-if-unfocused.sh`) | same as Stop, plus a sound if kitty isn't frontmost |
+| `Stop` | `flag-tmux-window.sh` | clear `@claude_running`; raise the waiting alert |
+| `Notification` (`permission_prompt\|idle_prompt\|elicitation_dialog`) | `flag-tmux-window.sh` | same as Stop |
 | `SessionStart` (`startup`) | `set-claude-running.sh off` | clear stale state |
 
 No hook names the window. Claude Code generates a session title and sets it as
@@ -57,9 +54,7 @@ in `.tmux.conf` uses that title as the window name for Claude panes.
 
 ### `flag-tmux-window.sh` — how the waiting alert is raised
 
-1. Bail out unless this is a real **main-session** hook in a live tmux pane
-   (skips subagents and
-   sessions with pending background agents — see `helpers.sh`).
+1. Ignore subagents and events outside tmux. Clear the running flag for the main session. Skip the alert if the latest turn still has background agents.
 2. Read `window_active`, `session_attached`, `pane_tty` for the pane.
 3. If the window **is** the current window of an **attached** session:
    - if kitty **is** frontmost → do nothing (you're already looking at it);
@@ -67,13 +62,7 @@ in `.tmux.conf` uses that title as the window name for Claude panes.
 4. Otherwise → write a bell (`\a`) to the pane tty, which tmux turns into
    `window_bell_flag`.
 
-`helpers.sh` provides the shared guards and utilities, each defined once and
-reused across the hooks: `is_main_session_hook` (ignore subagents /
-`/subagents/` transcripts), `has_pending_background_agents` (don't alert while
-background agents are still running), `require_live_tmux_pane` (the shared "real
-main-session activity in a live pane" guard — skips non-tmux contexts), `read_hook_input` (read the hook's stdin JSON),
-`is_kitty_frontmost` (the single kitty-frontmost check), and `set_window_activity_flag`
-(set/clear a window option, built on `require_live_tmux_pane`).
+The shared helpers read the latest turn duration by searching backwards from the end of the transcript.
 
 ## Consumers — the readers
 
@@ -165,7 +154,6 @@ dotfiles/claude/.claude/
     helpers.sh                      shared guards + utilities (main-session, background-agents, live-pane guard, kitty-frontmost, read-input, set flag)
     set-claude-running.sh           @claude_running on/off; clears @claude_waiting_unfocused on "on"
     flag-tmux-window.sh             raises the waiting alert (bell or @claude_waiting_unfocused)
-    play-sound-if-unfocused.sh      plays a sound on Notification when kitty isn't frontmost (sync, not async)
 
 dotfiles/tmux/
   .tmux.conf                        focus-events, alert-clear hooks, keybinds (M/G), status bar
@@ -181,14 +169,10 @@ dotfiles/tmux/
 
 - **kitty is assumed as the terminal** in two spots. `helpers.sh`
   `is_kitty_frontmost` does the frontmost detection (`lsappinfo front` /
-  `lsappinfo info -only name`, matching `"kitty"`) for `flag-tmux-window.sh` and
-  `play-sound-if-unfocused.sh`. `tmux-claude-monitor` spawns `kitty` windows and
+  `lsappinfo info -only name`, matching `"kitty"`) for `flag-tmux-window.sh`. `tmux-claude-monitor` spawns `kitty` windows and
   runs `open -a kitty` to raise it. Switching terminals means updating both.
 - **Subagents and background agents never alert** — `helpers.sh` filters
   `/subagents/` transcripts and sessions with `pendingBackgroundAgentCount ≥ 1`.
-- **Hooks are `async`** (except `play-sound-if-unfocused.sh`, which is
-  synchronous) — they must never block; all guards `exit 0` cheaply when not
-  applicable.
 - **Reloading tmux config** (`prefix + r`) re-registers the alert-clear hooks; a
   stuck flag from before the fix clears the next time you view its window, or
   immediately with `tmux set-option -uw -t <window_id> @claude_waiting_unfocused`.

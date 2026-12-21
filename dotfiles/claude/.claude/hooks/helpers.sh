@@ -1,22 +1,16 @@
 #!/bin/bash
 
-is_main_session_hook() {
-	local input="$1"
-
-	jq -e '(.agent_id // "") == "" and ((.transcript_path // "") | contains("/subagents/") | not)' <<<"$input" >/dev/null 2>&1
+main_session_transcript() {
+	[ ! -t 0 ] || return 1
+	jq -er 'select((.agent_id // "") == "") | (.transcript_path // "") | select(contains("/subagents/") | not)'
 }
 
-# Returns 0 if the main session currently has >=1 background/async agent pending.
-# Reads the last turn_duration system entry from the transcript named in the
-# hook's stdin JSON. The count is omitted (not written as 0) when none pend.
 has_pending_background_agents() {
-	local input="$1"
-	local transcript count
-	transcript=$(jq -r '.transcript_path // ""' <<<"$input" 2>/dev/null || true)
-	[ -n "$transcript" ] && [ -f "$transcript" ] || return 1
-	count=$(grep '"subtype":"turn_duration"' "$transcript" 2>/dev/null | tail -1 \
-		| grep -oE '"pendingBackgroundAgentCount":[0-9]+' | grep -oE '[0-9]+$' || true)
-	[ -n "$count" ] && [ "$count" -ge 1 ]
+	local transcript="$1" latest
+	[ -f "$transcript" ] || return 1
+	latest=$(/usr/bin/tail -r "$transcript" 2>/dev/null | LC_ALL=C grep -m 1 -E '"subtype"[[:space:]]*:[[:space:]]*"turn_duration"' || true)
+	[ -n "$latest" ] || return 1
+	jq -e '(.pendingBackgroundAgentCount // 0) > 0' <<<"$latest" >/dev/null 2>&1
 }
 
 # Returns 0 only inside tmux with a pane to target.
@@ -24,12 +18,6 @@ has_pending_background_agents() {
 require_live_tmux_pane() {
 	[ -n "${TMUX:-}" ] || return 1
 	[ -n "${TMUX_PANE:-}" ] || return 1
-}
-
-# Reads the hook's JSON payload from stdin (empty when attached to a tty).
-read_hook_input() {
-	[ -t 0 ] && return 0
-	cat
 }
 
 # Returns 0 when the terminal emulator (kitty) is the frontmost macOS app.
@@ -52,9 +40,7 @@ set_window_activity_flag() {
 	require_live_tmux_pane || return 1
 
 	if [ "$action" = "on" ]; then
-		local input
-		input=$(read_hook_input)
-		is_main_session_hook "$input" || return 1
+		main_session_transcript >/dev/null || return 1
 		tmux set-option -w -t "$TMUX_PANE" "$option" 1 2>/dev/null || true
 	else
 		tmux set-option -uw -t "$TMUX_PANE" "$option" 2>/dev/null || true
