@@ -41,11 +41,18 @@ fi
 
 log "Setting up Claude config dir (claude-mvst)"
 CLAUDE_SRC="$REPO_DIR/dotfiles/claude/.claude"
-for dir in "$HOME/.claude-mvst"; do
-  mkdir -p "$dir"
-  for item in agents CLAUDE.md commands hooks instructions keybindings.json output-styles settings.json skills; do
-    ln -sfn "$CLAUDE_SRC/$item" "$dir/$item"
-  done
+config_dir="$HOME/.claude-mvst"
+mkdir -p "$config_dir"
+items=(agents CLAUDE.md commands hooks instructions keybindings.json output-styles settings.json skills)
+for item in "${items[@]}"; do
+  target="$config_dir/$item"
+  if [[ -e "$target" && ! -L "$target" ]]; then
+    echo "Refusing to overwrite $target" >&2
+    exit 1
+  fi
+done
+for item in "${items[@]}"; do
+  ln -sfn "$CLAUDE_SRC/$item" "$config_dir/$item"
 done
 
 log "Registering Claude Code MCP servers"
