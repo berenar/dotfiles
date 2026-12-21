@@ -12,7 +12,7 @@ This is a **macOS machine setup repository** containing:
 - **Packages** via Homebrew (Brewfile)
 - **System preferences** via shell script
 
-This is a **config-only repository** - there are no build steps, tests, or linting to run.
+Run the isolated shell and bootstrap tests with `python3 -B -m unittest discover -s tests`.
 
 ---
 

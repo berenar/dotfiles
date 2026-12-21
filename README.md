@@ -21,6 +21,8 @@ On a fresh install, bootstrap links individual files inside `~/.ssh`, `~/.claude
 
 Zsh selects installed Node versions from the nearest `.nvmrc`. If a version is missing, review the file and run `nvm install` in the project.
 
+Run `python3 -B -m unittest discover -s tests` with GNU Stow installed to check bootstrap and zsh in temporary home directories.
+
 ## Requirements
 
 - [Homebrew](https://brew.sh/) for managing packages.
