@@ -8,6 +8,10 @@ When the user asks to commit WIP changes, invoke the `commit` skill before stagi
 
 Before you say a UI change is done, or give me a local or preview URL, open the page with `agent-browser`. Click through the changed flow and check the console for errors. Fix the errors before you report.
 
+### After a deploy to prod
+
+When a deploy to prod finishes, suggest a regression check in one line (the `regression-check` skill). Do not run it unless I say yes, because it uses a lot of tokens.
+
 ### Working tree vs worktree
 
 Before you change files for a new task, run `git status`.
