@@ -9,7 +9,8 @@ log() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 export PATH="$PATH:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin"
 if ! command -v brew >/dev/null 2>&1; then
   log "Installing Homebrew"
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+  /bin/bash -c "$installer"
 fi
 
 log "brew bundle"
@@ -37,7 +38,8 @@ chmod 600 "$HOME/.ssh/config"
 
 if ! [ -x "$HOME/.local/bin/claude" ]; then
   log "Installing Claude Code CLI"
-  curl -fsSL https://claude.ai/install.sh | bash
+  installer=$(curl -fsSL https://claude.ai/install.sh)
+  bash -c "$installer"
 fi
 
 log "Setting up Claude config dir (claude-mvst)"
