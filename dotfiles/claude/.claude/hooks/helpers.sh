@@ -6,11 +6,11 @@ main_session_transcript() {
 }
 
 has_pending_background_agents() {
-	local transcript="$1" count
+	local transcript="$1" latest
 	[ -f "$transcript" ] || return 1
-	count=$(grep '"subtype":"turn_duration"' "$transcript" 2>/dev/null | tail -1 \
-		| grep -oE '"pendingBackgroundAgentCount":[0-9]+' | grep -oE '[0-9]+$' || true)
-	[ -n "$count" ] && [ "$count" -ge 1 ]
+	latest=$(/usr/bin/tail -r "$transcript" 2>/dev/null | LC_ALL=C grep -m 1 -E '"subtype"[[:space:]]*:[[:space:]]*"turn_duration"' || true)
+	[ -n "$latest" ] || return 1
+	jq -e '(.pendingBackgroundAgentCount // 0) > 0' <<<"$latest" >/dev/null 2>&1
 }
 
 # Returns 0 only inside tmux with a pane to target.
