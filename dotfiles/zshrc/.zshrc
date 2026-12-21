@@ -141,7 +141,12 @@ git_tag() {
 }
 
 function cd_up() {
-  cd $(printf "%0.s../" $(seq 1 $1))
+  local levels=${1-1} destination=$PWD
+  [[ $levels == <1-> && $# -le 1 ]] || return 1
+  while [[ $destination != / ]] && (( levels-- )); do
+    destination=${destination:h}
+  done
+  cd -- "$destination"
 }
 
 function vpn-connect {
