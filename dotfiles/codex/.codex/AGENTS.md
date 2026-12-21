@@ -269,3 +269,25 @@ I dislike the colored side border used as an accent on a box. Never add one.
 - This covers callouts, verdict or highlight boxes, blockquotes, cards, sections, list items, tables, the first or top element, and everywhere else. No exceptions.
 - To set a block apart, use a plain full border, a background fill, a heading, or spacing instead.
 - A full border in the same color on all four sides is still a plain border, not an accent bar, so that is fine. A single-side colored stripe is not.
+
+## Workspace Map
+
+Where my code lives on this Mac:
+
+| Path | What | GitHub owner |
+| --- | --- | --- |
+| `~/mvst/repos` | MVST work repos | `mvstgmbh` |
+| `~/Development` | Personal projects | `berenar` |
+| `~/dotfiles` | My dotfiles, linked into `~` with stow | `berenar` |
+
+- Clone a new MVST repo into `~/mvst/repos`, and a personal repo into `~/Development`.
+- T3 Code makes and removes worktrees by itself, in `~/.t3/worktrees/<repo>/`. Do not run `git worktree add` yourself.
+- To find a repo by name, look in these folders before you search the whole disk.
+
+### Agent config lives in dotfiles
+
+These paths are symlinks into `~/dotfiles/dotfiles/`. Edit and commit them there:
+
+- `~/.agents` (instructions, skills, reports): `agents/.agents`
+- `~/.claude-mvst/CLAUDE.md`, `settings.json`, `skills`, `hooks`: `claude/.claude`
+- `~/.codex/AGENTS.md`: generated. After you change a file in `~/.agents/instructions`, run `~/dotfiles/scripts/build-codex-agents-md.sh`.

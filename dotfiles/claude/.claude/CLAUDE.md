@@ -6,3 +6,4 @@
 @~/.agents/instructions/browser.md
 @~/.agents/instructions/clean-code.md
 @~/.agents/instructions/visual-output.md
+@~/.agents/instructions/workspace.md
