@@ -103,7 +103,7 @@ alias gcan="gca --no-edit"
 alias gm="g merge"
 alias gu="g reset --soft HEAD~1"
 alias gph="g push"
-alias gpr=git_open_pr
+alias gpr="gh pr view --web"
 
 # SSH
 alias raspberri="ssh -i $HOME/.ssh/raspberri.pem berenar@raspberrypizero2w.local"
