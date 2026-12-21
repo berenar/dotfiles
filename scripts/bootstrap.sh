@@ -24,10 +24,15 @@ bash "$REPO_DIR/scripts/build-codex-agents-md.sh"
 
 log "Stowing all packages"
 cd "$REPO_DIR/dotfiles"
-for pkg in */; do
-  stow -t "$HOME" "${pkg%/}"
-done
+mkdir -p "$HOME/.local/bin" "$HOME/.config" "$HOME/.claude" "$HOME/.codex" "$HOME/Library/LaunchAgents"
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+packages=(*/)
+stow -t "$HOME" "${packages[@]%/}"
 cd "$REPO_DIR"
+
+log "Fixing SSH config permissions"
+chmod 600 "$HOME/.ssh/config"
 
 if ! [ -x "$HOME/.local/bin/claude" ]; then
   log "Installing Claude Code CLI"
@@ -45,12 +50,6 @@ done
 
 log "Registering Claude Code MCP servers"
 bash "$REPO_DIR/scripts/claude-mcp-servers.sh"
-
-log "Fixing SSH config permissions"
-if [ -e "$HOME/.ssh/config" ]; then
-  chmod 600 "$HOME/.ssh/config"
-fi
-chmod 700 "$HOME/.ssh" 2>/dev/null || true
 
 log "Applying macOS defaults"
 bash "$REPO_DIR/scripts/macos-config.sh"
