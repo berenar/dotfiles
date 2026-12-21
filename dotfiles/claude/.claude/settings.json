@@ -194,7 +194,8 @@
     "frontend-design@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "cc-plugin-telemetry@builtin": false,
-    "amazon@danielrosehill": false
+    "amazon@danielrosehill": false,
+    "stripe@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "claude-image-view": {
