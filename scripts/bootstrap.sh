@@ -6,6 +6,7 @@ cd "$REPO_DIR"
 
 log() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 
+export PATH="$PATH:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin"
 if ! command -v brew >/dev/null 2>&1; then
   log "Installing Homebrew"
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
