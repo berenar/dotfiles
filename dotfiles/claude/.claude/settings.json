@@ -135,7 +135,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/dotfiles/dotfiles/claude/.claude/hooks/restore-delegate-mode.sh",
+            "command": "$HOME/.claude/hooks/restore-delegate-mode.sh",
             "timeout": 10
           }
         ]
