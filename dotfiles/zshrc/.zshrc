@@ -68,8 +68,8 @@ bindkey "^[[B" history-beginning-search-forward-end
 alias 'cd..'='cd_up'
 alias o="opencode"
 alias a="opencode --continue"
-alias claude="CLAUDE_CONFIG_DIR=~/.claude-mvst /Users/berenar/.local/bin/claude"
-alias claude-mvst="CLAUDE_CONFIG_DIR=~/.claude-mvst /Users/berenar/.local/bin/claude"
+alias claude="CLAUDE_CONFIG_DIR=~/.claude-mvst $HOME/.local/bin/claude"
+alias claude-mvst="CLAUDE_CONFIG_DIR=~/.claude-mvst $HOME/.local/bin/claude"
 alias ccusage-mvst="CLAUDE_CONFIG_DIR=$HOME/.claude-mvst npx ccusage@latest claude"
 alias t="tmux a"
 alias l="lazygit"
@@ -106,7 +106,7 @@ alias gph="g push"
 alias gpr=git_open_pr
 
 # SSH
-alias raspberri="ssh -i /Users/berenar/.ssh/raspberri.pem berenar@raspberrypizero2w.local"
+alias raspberri="ssh -i $HOME/.ssh/raspberri.pem berenar@raspberrypizero2w.local"
 
 ################################### FUNCTIONS ######################################
 
@@ -232,10 +232,10 @@ fi
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 
 # bun completions
-[ -s "/Users/berenar/.bun/_bun" ] && source "/Users/berenar/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # Added by Antigravity
-export PATH="/Users/berenar/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
 path=("$PNPM_HOME/bin" "$path[@]")
