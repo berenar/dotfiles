@@ -4,8 +4,7 @@
 # Runs async from Claude Code's PostToolUse hook (Write). Failures are silent.
 set -euo pipefail
 
-INPUT=$(cat)
-FILE_PATH=$(jq -r '.tool_input.file_path // ""' <<< "$INPUT")
+FILE_PATH=$(jq -r '.tool_input.file_path // ""')
 
 [ -z "$FILE_PATH" ] && exit 0
 [[ "$FILE_PATH" == *.md || "$FILE_PATH" == *.markdown ]] || exit 0
