@@ -18,6 +18,6 @@ Before you change files for a new task, run `git status`.
 
 - Clean tree: work in the current checkout.
 - Uncommitted changes that you made earlier in this session for the same task: keep working in the current checkout.
-- Uncommitted changes that are not yours or not related to the task: another session is probably working in this checkout. Create a new git worktree for the task (use `git worktree add -b wt/<slug> <repo-parent>/<repo-name>.worktrees/<slug>`) and do all the work there.
+- Uncommitted changes that are not yours or not related to the task: another session is probably working in this checkout. In T3 Code, move this thread to a new worktree with the T3 worktree handoff tool and do all the work there. Outside T3 Code, stop and ask me. Do not run `git worktree add` yourself.
 
 Never stash, reset, commit or edit the unrelated changes. If you are not sure whether the changes are related, ask.
