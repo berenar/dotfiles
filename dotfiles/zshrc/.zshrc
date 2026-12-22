@@ -244,3 +244,6 @@ export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
 path=("$PNPM_HOME/bin" "$path[@]")
+
+# Pick the Vercel account per project, must stay first on PATH
+path=("$HOME/.local/libexec/vercel-accounts" "$path[@]")

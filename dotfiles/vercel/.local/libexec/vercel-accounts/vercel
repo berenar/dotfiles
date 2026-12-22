@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PERSONAL_TEAM_ID="team_GwC6QsoTWHZiOdd9ipnL05Ui"
+PERSONAL_CONFIG_DIR="$HOME/.config/vercel-berenar"
+
+wrapper_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+command_name="$(basename "$0")"
+
+find_real_cli() {
+  local candidate
+  while IFS= read -r candidate; do
+    [[ "$(cd "$(dirname "$candidate")" && pwd -P)" == "$wrapper_dir" ]] && continue
+    printf '%s\n' "$candidate"
+    return
+  done < <(type -aP "$command_name")
+  echo "vercel wrapper: no $command_name CLI found on PATH" >&2
+  return 127
+}
+
+selects_account() {
+  local argument
+  for argument in "$@"; do
+    case "$argument" in
+      --) return 1 ;;
+      -Q | -Q?* | --global-config | --global-config=* | -t | --token | --token=*) return 0 ;;
+    esac
+  done
+  return 1
+}
+
+project_dir() {
+  local previous="" argument
+  for argument in "$@"; do
+    case "$argument" in
+      --) break ;;
+      --cwd=*) printf '%s\n' "${argument#--cwd=}"; return ;;
+    esac
+    [[ "$previous" == "--cwd" ]] && { printf '%s\n' "$argument"; return; }
+    previous="$argument"
+  done
+  pwd
+}
+
+is_personal_project() {
+  local dir file
+  dir="$(cd "$1" 2>/dev/null && pwd)" || return 1
+  while true; do
+    for file in "$dir/.vercel/project.json" "$dir/.vercel/repo.json"; do
+      [[ -f "$file" ]] || continue
+      grep -Eq "\"orgId\"[[:space:]]*:[[:space:]]*\"$PERSONAL_TEAM_ID\"" "$file"
+      return
+    done
+    [[ "$dir" == "/" ]] && return 1
+    dir="$(dirname "$dir")"
+  done
+}
+
+real_cli="$(find_real_cli)"
+
+if [[ -n "${VERCEL_TOKEN:-}" ]] || selects_account "$@"; then
+  exec "$real_cli" "$@"
+fi
+
+if is_personal_project "$(project_dir "$@")"; then
+  exec "$real_cli" --global-config "$PERSONAL_CONFIG_DIR" "$@"
+fi
+
+exec "$real_cli" "$@"

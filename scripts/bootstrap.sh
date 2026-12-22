@@ -26,7 +26,7 @@ bash "$REPO_DIR/scripts/build-codex-agents-md.sh"
 
 log "Stowing all packages"
 cd "$REPO_DIR/dotfiles"
-mkdir -p "$HOME/.local/bin" "$HOME/.config" "$HOME/.claude" "$HOME/.codex" "$HOME/Library/LaunchAgents"
+mkdir -p "$HOME/.local/bin" "$HOME/.local/libexec" "$HOME/.config" "$HOME/.claude" "$HOME/.codex" "$HOME/Library/LaunchAgents"
 mkdir -p "$HOME/.ssh"
 chmod 700 "$HOME/.ssh"
 packages=(*/)
