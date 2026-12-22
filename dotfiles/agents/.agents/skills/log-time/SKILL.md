@@ -19,6 +19,28 @@ Privacy: send nothing about the user to outside services beyond the tools named 
   - existing entries (ids and all fields)
   - the project list with ids
   - `days[].expectedMinutes` and `days[].off` (holidays and off days)
+- If `references/learned.md` does not exist (it is gitignored, so a new machine starts without it), create it with this content:
+
+  ```markdown
+  # Learned preferences
+
+  Rules the user taught this skill through corrections. They win over the general schedule rules when they conflict. The Learn step in SKILL.md edits this file.
+
+  Format: one rule per line, `- <pattern> -> <outcome> (learned YYYY-MM-DD)`.
+
+  Keep it under about 60 rules. Rules hold project names, keywords and patterns only. No Slack text, meeting content or personal details about people.
+
+  ## Project mapping
+
+  ## Classification
+
+  ## Durations and rounding
+
+  ## Descriptions
+
+  ## Sources and evidence
+  ```
+
 - Read [references/learned.md](references/learned.md). Pass it to the merge subagent. Learned rules win over the general schedule rules when they conflict.
 - After reading the weeks, if `~/.local/state/log-time/last-run.json` exists, compare it with the current entries for those ids and dates. Hand edits in MVST OS since the last run are candidate lessons for step 6.
 
@@ -100,7 +122,7 @@ Details and rules are in [references/learned.md](references/learned.md). Steps:
 - Merge with existing rules. Update or replace a conflicting rule instead of adding a duplicate. Keep the file under about 60 rules, dropping the oldest least-used ones.
 - Write the updates to references/learned.md automatically. Date new rules.
 - Show the user a short diff of added, changed and removed rules. The user can say "undo" to revert them.
-- Do not commit. Mention that the file changed in dotfiles.
+- Never commit the file. It is gitignored because it can hold private client data.
 - Privacy: rules hold project names, keywords and patterns only. No Slack text, meeting content or personal details about people.
 
 ## Daily schedule
