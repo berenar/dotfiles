@@ -31,6 +31,9 @@
 # AI usage reports (private client data)
 /dotfiles/agents/.agents/reports/
 
+# Learned log-time rules (private client data)
+/dotfiles/agents/.agents/skills/log-time/references/learned.md
+
 # Lazygit runtime files
 /dotfiles/lazygit/Library/Application Support/lazygit/github_pull_requests.json
 /dotfiles/lazygit/Library/Application Support/lazygit/state.yml.lock
