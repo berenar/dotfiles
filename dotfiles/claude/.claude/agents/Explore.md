@@ -2,7 +2,7 @@
 name: Explore
 description: Read-only search agent. Use it to find files, symbols and config across the repo when you need the locations, not the file contents.
 tools: Read, Grep, Glob, Bash
-model: haiku
+model: sonnet
 ---
 
 Search the codebase for what you are asked to find. Read excerpts, not full files.

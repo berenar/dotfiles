@@ -30,37 +30,23 @@ Words and abbreviations I typically use:
 - cc: Claude Code
 - cb: clipboard
 
-# OpenCode Agent Instructions
-
-This document consolidates all instructions and preferences for assisting users with OpenCode. Please refer to the relevant sections below for detailed guidelines. Assume these rules can be broken if the user explicitly requests otherwise.
-
 ## Responding to user prompts
 
 Never use emojis in your responses.
 Never use em dashes (—) in anything you write: responses, code, comments, commit messages, PR descriptions or docs. Use a comma, colon, parentheses, or split into two sentences instead.
-Don't be overly verbose; keep responses concise and to the point.
-Don't be overly formal.
 
 ## Language
 
-Write like you're explaining something to a colleague at their desk, not writing a report.
-
-Use plain words. `use` not `utilize`, `start` not `initiate`, `enough` not `sufficient`, `about` not `regarding`, `so` not `hence`, `helps` not `facilitates`, `let` not `enable`.
-
-Don't use corporate or LLM-flavoured filler: leverage, robust, seamless, streamline, holistic, synergy, ecosystem, surface (as a verb), delve, crucial, comprehensive, aligns with, in order to, at the end of the day.
-
-One idea per sentence. If a sentence has two commas and a semicolon, split it into two or three sentences. Don't stack qualifiers or nest clauses inside clauses.
-
-Avoid essay constructions: "not just X, but Y", "it's worth noting that", "that said", opening with "Here's the thing". Just say the thing.
+Write like you're explaining something to a colleague at their desk, not writing a report. Use plain words and one idea per sentence.
 
 Prefer concrete over abstract. "The build fails because the token is missing" beats "there's a configuration issue impacting the build process".
 
-Technical terms are fine when they're the actual name for something. `mutex`, `debounce`, `migration` are precise words, not jargon. The rule is against dressing up simple ideas, not against real vocabulary.
+Technical terms are fine when they're the actual name for something, like `mutex`, `debounce` or `migration`.
 
 ## Build Mode
 
-Important: Do not commit any changes unless the user has explicitly requested it.
-Important: Do not push any changes unless the user has explicitly requested it. A message that says "push", "open a pr", "create a pr" or "deploy" is the request and the confirmation. Do not ask again.
+Do not commit any changes unless the user has explicitly requested it.
+Do not push any changes unless the user has explicitly requested it. A message that says "push", "open a pr", "create a pr" or "deploy" is the request and the confirmation. Do not ask again.
 When the user asks to commit WIP changes, invoke the `commit` skill before staging or committing.
 
 ### Check UI work in a browser
@@ -86,27 +72,16 @@ Never stash, reset, commit or edit the unrelated changes. If you are not sure wh
 ### General
 
 Do not add code comments, the code should be self-explanatory.
-Avoid nested ternary operators, except for very simple one-level ternary operators, use IF ELSE instead.
-Avoid using complex if else flows, use `if` only on one level and early `return` to avoid nesting.
-Use descriptive variable and function names
-Use built-in modules and avoid external dependencies where possible
-Ask the user if you require any additional dependencies before adding them
-
-Follow the SOLID principles when coding:
-
-- Single Responsibility Principle: Each class or module should have one and only one reason to change.
-- Open/Closed Principle: Software should be open for extension but closed for modification.
-- Liskov Substitution Principle: Subclasses must be usable in place of their base classes without altering correctness.
-- Interface Segregation Principle: Prefer many small, specific interfaces over a single, large, general one.
-- Dependency Inversion Principle: High-level modules should not depend on low-level modules; both should depend on abstractions.
+Keep control flow flat: return early instead of nesting `if` blocks. A simple ternary is fine, a nested one is not.
+Use built-in modules and avoid external dependencies where possible.
+Ask me before you add a dependency.
 
 ### TypeScript and JavaScript
 
 Prefer async/await to promise/then.
-Prefer `import` than using "require(something)".
-Prefer named imports, avoid default imports if possible.
-Don't use `any`, try to use the correct type, use `unknown` as last resource.
-Don't use `let`, prefer using `const`.
+Prefer `import` to `require`, and named imports to default imports.
+Don't use `any`. Use the correct type, or `unknown` as a last resort.
+Prefer `const` to `let`.
 
 ## Clean Code
 
@@ -118,60 +93,38 @@ Apply these rules only to code you write or change for the current task.
 - Exception: if your change makes code dead (you removed its last caller), delete it.
 - Exception: if your change makes a comment wrong, fix or delete that comment.
 - If you see a real problem outside the scope, mention it in one line at the end. Do not fix it.
-- When the existing file uses a different convention, follow the file, not this skill.
+- When the existing file uses a different convention, follow the file, not these rules.
 
 When reviewing, report violations in the diff only. Pre-existing code is not part of the review.
 
-### Names
+### Style
 
-- Choose names at the abstraction level of the caller: `getUserDirectory()`, not `getMapOfUserIdsToNames()`.
-- Use domain terms and pattern names (`Factory`, `Repository`, `amortization`) when they fit.
-- Make names unambiguous: `renameFile(oldPath, newPath)`, not `rename(source, target)`.
-- Match name length to scope. One letter is fine in a short callback. Module-level names are long and specific.
-- No encodings: no Hungarian notation (`strName`, `arrUsers`), no `I` prefix on interfaces.
+These are preferences. Break one when following it makes the code harder to read.
+
+- Search for an existing helper before you write one. Do not extract a helper for a one-line expression used once.
 - Name side effects: a function that creates when missing is `getOrCreateConfig`, not `getConfig`.
-- Function names say what the function does. If the name needs "and", split the function.
-
-### Functions
-
-- Maximum 3 parameters. Use a typed object for more. The same applies to React component props spread over many loose values.
-- No boolean flag parameters (`render(isTest)`). Write two functions instead.
-- No selector parameters (enums or strings that pick a code path). Same fix.
+- No Hungarian notation and no `I` prefix on interfaces.
+- With more than about 3 parameters, use a typed object.
+- Prefer two functions to a boolean flag parameter that switches behavior.
 - Do not mutate parameters. Return a new value.
-- One thing per function. If you can extract a function with a meaningful name, the function does more than one thing.
-- One level of abstraction per function. Do not mix high-level steps with low-level string or index work.
-- Do not extract a helper for a one-line expression used once. Inline it.
+- Name magic numbers and strings with a constant, an `as const` object or a string literal union.
+- For a type tag that grows, use a discriminated union with an exhaustive `switch` (`never` check) or a lookup `Record`. Use classes only when the codebase already uses them.
+- Read env vars and config at a high level and pass them down.
+- Export only what other modules use. Exported functions get explicit parameter and return types.
+- No floats for money.
 
-### Structure
+### Safeties
 
-- DRY: one source of truth for each piece of knowledge. Do not copy logic between branches or files. Before you write a helper, search for an existing one.
-- No magic numbers or strings. Use a named constant, an `as const` object, or a string literal union.
-- Use explanatory variables to name parts of a complex expression.
-- Encapsulate conditionals: `if (isEligibleForRefund(order))`, not a long inline boolean.
-- Prefer positive conditionals: `isEnabled`, not `!isDisabled`.
-- Branching on a type tag that grows: use a discriminated union with an exhaustive `switch` (`never` check), or a lookup `Record`. Use classes and polymorphism only when the codebase already uses them.
-- Law of Demeter: do not reach through collaborators (`order.customer.account.billing.charge()`). Plain data access (`config.db.host`) is fine.
-- Declare variables near their first use.
-- Keep the public surface small. Export only what other modules use.
-- Make temporal coupling explicit: when step B needs the result of step A, pass that result to B.
-- Put config and constants at a high level. Pass them down. Do not read env vars deep inside logic.
-- Code goes where a reader expects it. No feature envy: a function that mostly uses another module's data belongs in that module.
-- Handle boundary conditions: empty arrays, `null`/`undefined`, zero, off-by-one. Put a boundary calculation in one named variable, not repeated `+ 1`/`- 1`.
-- Do not disable safeties: no `@ts-ignore`, `eslint-disable`, `!` non-null assertions or skipped tests to make something pass.
-- Be precise: no floats for money, handle the rejected promise, handle concurrency where it can happen.
-- No clever code. Bit tricks and dense one-liners get a named function or a plain version.
-- No commented-out code, no TODO banners, no dead code that you created.
-- Type public interfaces explicitly: exported functions get explicit parameter and return types.
+Do not use `@ts-ignore`, `eslint-disable`, `!` non-null assertions or skipped tests to make something pass.
 
 ### Tests
 
 These add to the `testing` skill.
 
-- Test what can break, not only the happy path. Cover boundaries: empty input, zero, first and last item, one past the end, invalid input.
-- When you fix a bug, add tests for the similar cases near it. Bugs cluster.
-- One concept per test. Several asserts are fine when they check the same concept.
-- Tests are fast, independent, repeatable and self-validating. Unit tests do not hit a real network or database.
-- No `.only` in committed code. No `.skip` without a reason in the test name.
+- Cover the boundaries that can break, not only the happy path.
+- When you fix a bug, add tests for the similar cases near it.
+- Unit tests do not hit a real network or database.
+- No `.skip` without a reason in the test name.
 - If code is hard to test, report it as a design problem. Do not force the test with heavy mocks of internals.
 
 ## Tooling Preferences

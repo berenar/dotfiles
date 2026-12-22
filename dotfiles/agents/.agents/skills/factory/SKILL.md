@@ -37,14 +37,14 @@ Never, in the parent or in a thread:
 
 ## Stage 0: preflight
 
-1. Find the account: `basename "$CLAUDE_CONFIG_DIR"`. Confirm it with Linear `whoami`. Load that account's section of the profiles file. If the file or the section is missing, stop and tell me what to add.
+1. Find the account: `basename "$CLAUDE_CONFIG_DIR"`. Confirm it with Linear `GetCurrentUser`. Load that account's section of the profiles file. If the file or the section is missing, stop and tell me what to add.
 2. Check what the run needs: `gh auth status`, the Linear connector, the T3 tools (`t3_thread_launch`, `t3_project_list`), and the `browse` tool (`status` shows a connected browser). Check Docker and cloud logins only if the profile of a candidate repo says it needs them.
 3. If a check fails, stop and say which one. Do not work around a login.
 
 ## Stage 1: collect, then fetch
 
 1. Collect first. For each ledger line of this account with status `running`, read the thread (`t3_thread_read`). A thread is finished only when it has no active run and its last message has the `Result:` line of the report. One completed run is not enough: a thread can start a second run. Update the ledger with the result (`pr_opened`, `stopped`, `failed`).
-2. Fetch: Linear `list_issues` with assignee `me` and an unstarted state (Todo). Follow the pagination.
+2. Fetch: Linear `ListIssues` with the `User` view, facet `assigned`, my user id (`GetCurrentUser`) and the filter `{"status": {"$is": "Todo"}}` (use the unstarted state name from the profile if it differs). Follow the pagination.
 3. Drop an issue when:
    - the ledger says `running` or `pr_opened` for it;
    - a branch or PR already exists for its Linear branch name (`gh pr list --head <branchName> --state all` in the mapped repo);

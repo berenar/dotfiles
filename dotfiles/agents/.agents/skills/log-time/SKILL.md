@@ -46,7 +46,7 @@ Privacy: send nothing about the user to outside services beyond the tools named 
 
 ## 2. Fetch
 
-Spawn one haiku subagent per source, all in one message, `run_in_background: false`, read-only. Source recipes are in [references/sources.md](references/sources.md). Put the range and the recipe for that source in each brief.
+Spawn one sonnet subagent per source, all in one message, `run_in_background: false`, read-only. Source recipes are in [references/sources.md](references/sources.md). Put the range and the recipe for that source in each brief.
 
 Sources: Google Calendar, Linear, GitHub, Slack, AI session history, and optionally Granola.
 

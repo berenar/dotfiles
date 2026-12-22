@@ -1,6 +1,6 @@
 # Source recipes
 
-Each recipe is for one read-only haiku subagent. All times are returned in Europe/Madrid. Output is a compact per-day list: time window, client or project guess, one-line topic, evidence link or id. If the tool is missing or needs auth, report that and stop.
+Each recipe is for one read-only sonnet subagent. All times are returned in Europe/Madrid. Output is a compact per-day list: time window, client or project guess, one-line topic, evidence link or id. If the tool is missing or needs auth, report that and stop.
 
 ## Google Calendar
 
@@ -13,7 +13,7 @@ Each recipe is for one read-only haiku subagent. All times are returned in Europ
 
 ## Linear
 
-- Tools: `mcp__claude_ai_Linear__list_issues` (assignee "me", updated in range) and `mcp__claude_ai_Linear__list_comments`.
+- Tools: `mcp__claude_ai_Linear__GetCurrentUser` for the user id, `mcp__claude_ai_Linear__ListIssues` (the `User` view, facet `assigned`, updated in range) and `mcp__claude_ai_Linear__RetrieveEntities` for the comments.
 - Return issue identifier and id, title, state changes in range, and the user's comments (topic only).
 
 ## GitHub

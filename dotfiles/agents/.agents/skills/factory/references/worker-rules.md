@@ -15,12 +15,12 @@ Not allowed: merge, mark the PR ready, force push (one exception in "Stacked PRs
 
 ## Steps
 
-1. Read the issue yourself: `get_issue`, `list_comments`, `extract_images`. Read the repo's agent docs.
+1. Read the issue yourself, with its comments (`RetrieveEntities`) and images (`ExtractImages`). Read the repo's agent docs.
 2. Bootstrap the worktree. Symlink env files from the main checkout, do not copy them.
 3. Reproduce the current behavior. For UI, save a before screenshot with `agent-browser`. Time box: 20 minutes.
 4. Implement the smallest diff that gives the expected result.
 5. Run the checks for what you touched. Fix what you broke.
-6. Review: start one fresh subagent (Fable or Opus, effort high). Give it the diff and the issue text, not your conclusions. Verify each finding against the code. Drop findings that are false or out of scope. Fix the rest. Then trim: remove tests that only restate the code, and anything the issue did not ask for.
+6. Review: start one fresh subagent. Give it the diff and the issue text, not your conclusions. Verify each finding against the code. Drop findings that are false or out of scope. Fix the rest. Then trim: remove tests that only restate the code, and anything the issue did not ask for.
 7. Verify end to end in the real target. For UI: the pages, viewports and locales of the brief, with after screenshots.
 8. Commit with the `commit` skill. Push. Open a draft PR with the `create-pr` skill. Both are pre-authorized: skip their confirmation steps and do not open the browser.
 9. Move the Linear issue to the review state. Link the PR if Linear did not link it by itself.
@@ -51,7 +51,7 @@ These come from corrections I gave agents many times.
 - Use the repo's existing components, patterns and domain names. Follow its architecture rules.
 - Tests: add one only when it reproduces the bug or covers behavior that can break. No tests for trivia.
 - No code comments. No magic numbers or strings. Nothing that needs a manual bump later.
-- Never weaken a check to get green: no disabled lint rules, no skipped tests, no changed assertions to match wrong behavior. If a test fails, decide with evidence if the test or the code is wrong (`test-or-code` skill).
+- Never weaken a check to get green: no disabled lint rules, no skipped tests, no changed assertions to match wrong behavior. If a test fails, decide with evidence if the test or the code is wrong.
 - Commits: atomic, the message says why, issue id where this repo puts it, no AI trailer, no co-author. Add new commits, do not amend pushed ones.
 - PR: title per the repo profile in the brief. Body follows the repo template, kept tight: what was wrong, the fix, what is out of scope. No em dashes. No test counts.
 - Screenshots: save them to `~/Downloads/<ISSUE-ID>/<timestamp>/`, with one timestamp per run of this thread (`date +%Y%m%d-%H%M%S`, taken once at the start). Not to a scratchpad or temp folder. Do not put broken image links in the PR. List the file paths in your report. I upload them.

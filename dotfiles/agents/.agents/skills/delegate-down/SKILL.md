@@ -26,11 +26,10 @@ Commit only when the user asked for commits. The orchestrator, or main when ther
 
 Never ask the user to pick models. Infer them, unless the user names one:
 
-- Orchestrator: `sonnet`, effort `medium`.
-- Workers: always pass `model`. Pick the cheapest model that fits, and go one step up if a worker fails:
-  - `haiku`: search, reading, mechanical edits.
-  - `sonnet`: normal implementation, tests, bug fixes.
-  - `opus`: design judgement or tricky shared logic.
+- `sonnet`, effort `low`: simple work, such as search, reading and mechanical edits.
+- `opus`, effort `low`: everything else, also the orchestrator.
+
+Always pass `model` and `effort`. If a `sonnet` worker fails, use `opus`.
 
 ## Steps
 
@@ -38,7 +37,7 @@ Never ask the user to pick models. Infer them, unless the user names one:
 2. Main: ask every open question in one `AskUserQuestion` call: blockers and unclear requirements only. Pick defaults for the rest. Skip the call if nothing is open.
 3. Main: for up to three units, dispatch the workers directly. For four or more, start the orchestrator with `Agent`, its `model` and `effort`, `run_in_background: false`, and a brief with every answer and default.
 4. Whoever dispatches the workers follows these rules. Main repeats them in the orchestrator's brief, because the orchestrator does not load this skill.
-   - Start every worker with `subagent_type: "worker"`, a `model` and `run_in_background: false`. `Agent` runs in the background by default, and then the orchestrator returns before its workers finish.
+   - Start every worker with `subagent_type: "worker"`, a `model`, an `effort` and `run_in_background: false`. `Agent` runs in the background by default, and then the orchestrator returns before its workers finish.
    - Put the parallel workers in one message, so they still run at the same time.
    - Don't return until every worker has reported. The final merge and check (for example a restack or a visual check) is the orchestrator's last step, not main's.
    - Don't ask the user again: pick the safest option and record it. Stop only a unit that needs the user, and keep the rest running.
