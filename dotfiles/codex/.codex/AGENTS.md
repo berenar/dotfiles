@@ -75,7 +75,7 @@ Never stash, reset, commit or edit the unrelated changes. If you are not sure wh
 
 ### General
 
-Do not add code comments, the code should be self-explanatory.
+Do not add code comments, except for a reason that the code cannot show, such as a workaround for a library bug.
 Keep control flow flat: return early instead of nesting `if` blocks. A simple ternary is fine, a nested one is not.
 Use built-in modules and avoid external dependencies where possible.
 Ask me before you add a dependency.
