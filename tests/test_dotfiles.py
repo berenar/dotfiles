@@ -51,6 +51,17 @@ class DotfilesTest(unittest.TestCase):
             self.assertEqual((self.home / ".ssh").stat().st_mode & 0o777, 0o700)
             self.assertEqual((self.home / ".ssh/config").stat().st_mode & 0o777, 0o600)
 
+    def test_bootstrap_keeps_t3_runtime_files_outside_checkout(self):
+        package = self.root / "dotfiles/t3code/.t3/userdata"
+        package.mkdir(parents=True)
+        (package / "settings.json").touch()
+        result = self.bootstrap()
+        self.assertNotIn("stow:", result.stderr)
+        userdata = self.home / ".t3/userdata"
+        self.assertFalse(userdata.parent.is_symlink())
+        self.assertFalse(userdata.is_symlink())
+        self.assertTrue((userdata / "settings.json").is_symlink())
+
     def test_bootstrap_preserves_existing_claude_settings(self):
         ssh = self.root / "dotfiles/ssh/.ssh"
         ssh.mkdir(parents=True)

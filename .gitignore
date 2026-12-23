@@ -23,6 +23,13 @@
 !/dotfiles/codex/.codex/AGENTS.md
 !/dotfiles/codex/.codex/prompts
 
+# T3 Code runtime state and secrets (everything except the tracked config)
+/dotfiles/t3code/.t3/*
+!/dotfiles/t3code/.t3/userdata/
+/dotfiles/t3code/.t3/userdata/*
+!/dotfiles/t3code/.t3/userdata/keybindings.json
+!/dotfiles/t3code/.t3/userdata/settings.json
+
 # claude.ai synced skills (managed by claude.ai)
 /dotfiles/agents/.agents/skills/synced/
 /dotfiles/agents/.agents/skills/.trash/

@@ -60,6 +60,7 @@ This repository manages the following dotfiles packages:
 - [tmux](https://github.com/tmux/tmux) - A terminal multiplexer.
 - [opencode](https://github.com/anomalyco/opencode) - The open source AI coding agent.
 - [claude](https://claude.com/claude-code) - Claude Code CLI configuration.
+- [t3code](https://github.com/pingdotgg/t3code) - T3 Code keybindings and settings. The rest of `~/.t3` holds secrets and runtime data, never commit it.
 - [vercel](https://vercel.com/docs/cli) - Wrapper that picks the Vercel account per project: `berenar` for projects linked to `berenar-projects`, the default login for the rest. For a project that is not linked yet, pass `-Q ~/.config/vercel-berenar`.
 
 See [docs/claude-code-tmux.md](docs/claude-code-tmux.md) for the Claude Code ↔ tmux monitoring integration (live monitor and status-bar alerts driven by Claude Code hooks).

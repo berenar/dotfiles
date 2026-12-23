@@ -1,0 +1,459 @@
+{
+  "favorites": [
+    {
+      "provider": "clbrt",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "provider": "clbrt",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-6"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "providerModelPreferences": {
+    "claudeAgent": {
+      "hiddenModels": [
+        "claude-fable-5-1",
+        "claude-haiku-4-5",
+        "claude-sonnet-4-6",
+        "claude-sonnet-5",
+        "claude-opus-4-5",
+        "claude-opus-4-6",
+        "claude-opus-4-8",
+        "claude-fable-5",
+        "claude-opus-5",
+        "claude-opus-4-7",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5"
+      ],
+      "modelOrder": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5",
+        "claude-fable-5-2",
+        "claude-fable-5-1",
+        "claude-fable-5",
+        "claude-opus-5",
+        "claude-opus-4-8",
+        "claude-opus-4-7",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "claude-sonnet-5",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5"
+      ]
+    },
+    "clbrt": {
+      "hiddenModels": [
+        "claude-fable-5",
+        "claude-opus-5",
+        "claude-opus-4-8",
+        "claude-opus-4-7",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "claude-sonnet-5",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5"
+      ],
+      "modelOrder": []
+    },
+    "codex": {
+      "hiddenModels": [
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-sol",
+        "gpt-5.6-luna",
+        "gpt-6.2-astra",
+        "gpt-6-astra",
+        "gpt-6.1-sol"
+      ],
+      "modelOrder": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+        "gpt-6.2-astra",
+        "gpt-6.1-terra",
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "gpt-5.6-luna"
+      ]
+    },
+    "antigravity": {
+      "hiddenModels": [
+        "claude-sonnet-4-6",
+        "claude-opus-4-6-thinking",
+        "gpt-oss-120b-medium"
+      ],
+      "modelOrder": []
+    },
+    "opencode": {
+      "hiddenModels": [
+        "opencode/amazon-ergo-1.0",
+        "opencode/claude-fable-5",
+        "opencode/claude-fable-5-1",
+        "opencode/claude-fable-5-2",
+        "opencode/claude-haiku-4-5",
+        "opencode/claude-haiku-5-5",
+        "opencode/claude-opus-4-5",
+        "opencode/claude-opus-4-6",
+        "opencode/claude-opus-4-7",
+        "opencode/claude-opus-4-8",
+        "opencode/claude-opus-5",
+        "opencode/claude-opus-5-5",
+        "opencode/claude-sonnet-4-6",
+        "opencode/claude-sonnet-5",
+        "opencode/claude-sonnet-5-5",
+        "opencode/deepseek-v4-pro",
+        "opencode/deepseek-v4.1-flash-ultra-fast",
+        "opencode/flint-40b-free",
+        "opencode/gemini-3.5-flash",
+        "opencode/gemini-3.5-flash-lite",
+        "opencode/gemini-3.6-flash",
+        "opencode/gemini-3.7-flash",
+        "opencode/gemini-3.8-flash",
+        "opencode/gemini-4-argon",
+        "opencode/gemini-4-carbon",
+        "opencode/gemini-4-hydrogen",
+        "opencode/gemini-4-neon",
+        "opencode/glm-5.3",
+        "opencode/glm-5.3-flash",
+        "opencode/gpt-5",
+        "opencode/gpt-5-codex",
+        "opencode/gpt-5-nano",
+        "opencode/gpt-5.1",
+        "opencode/gpt-5.1-codex",
+        "opencode/gpt-5.1-codex-max",
+        "opencode/gpt-5.1-codex-mini",
+        "opencode/gpt-5.2",
+        "opencode/gpt-5.2-codex",
+        "opencode/gpt-5.3-codex",
+        "opencode/gpt-5.3-codex-spark",
+        "opencode/gpt-5.4",
+        "opencode/gpt-5.4-mini",
+        "opencode/gpt-5.4-nano",
+        "opencode/gpt-5.4-pro",
+        "opencode/gpt-5.5",
+        "opencode/gpt-5.5-pro",
+        "opencode/gpt-5.6-luna",
+        "opencode/gpt-5.6-sol",
+        "opencode/gpt-5.6-terra",
+        "opencode/gpt-6-astra",
+        "opencode/gpt-6-luna",
+        "opencode/gpt-6-sol",
+        "opencode/gpt-6.1-sol",
+        "opencode/gpt-6.2-astra",
+        "opencode/gpt-6.2-sol",
+        "opencode/grok-4.5",
+        "opencode/grok-4.6",
+        "opencode/grok-4.7",
+        "opencode/grok-build-0.1",
+        "opencode/hy4-flash-free",
+        "opencode/iceman-free",
+        "opencode/kimi-k3",
+        "opencode/kimi-k3.1-pro",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/minimax-m2.5",
+        "opencode/minimax-m2.7",
+        "opencode/minimax-m3",
+        "opencode/mistral-large-4",
+        "opencode/muse-ember-1.0",
+        "opencode/muse-ember-1.1-free",
+        "opencode/muse-spark-1.2",
+        "opencode/muse-spark-1.3",
+        "opencode/muse-wonder-1.0",
+        "opencode/nemotron-3.5-lightning-free",
+        "opencode/nemotron-3.5-super-vl-free",
+        "opencode/qwen3.5-plus",
+        "opencode/qwen3.6-plus",
+        "opencode/qwen3.8-flash",
+        "opencode/qwen3.8-max",
+        "opencode/qwen3.8-omni-flash",
+        "opencode/seaglass-alpha-free",
+        "opencode/subq-savant-1.4-free",
+        "opencode/tidepool-alpha-free",
+        "opencode/tinsel-alpha-free",
+        "opencode/gpt-6.3-astra",
+        "opencode/flint-v1.1-free",
+        "opencode/gemini-helium",
+        "opencode/glm-5.3-fast",
+        "opencode/kimi-k3.1-pro-fast",
+        "opencode/muse-ember-1.1"
+      ],
+      "modelOrder": [
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/deepseek-v4.1-flash",
+        "opencode/deepseek-v4.1-flash-fast",
+        "opencode/big-pickle",
+        "opencode/flint-v1.1-free",
+        "opencode/amazon-ergo-1.0",
+        "opencode/claude-fable-5",
+        "opencode/claude-fable-5-1",
+        "opencode/claude-fable-5-2",
+        "opencode/claude-haiku-4-5",
+        "opencode/claude-haiku-5-5",
+        "opencode/claude-opus-4-5",
+        "opencode/claude-opus-4-6",
+        "opencode/claude-opus-4-7",
+        "opencode/claude-opus-4-8",
+        "opencode/claude-opus-5",
+        "opencode/claude-opus-5-5",
+        "opencode/claude-sonnet-4-6",
+        "opencode/claude-sonnet-5",
+        "opencode/claude-sonnet-5-5",
+        "opencode/deepseek-v4-pro",
+        "opencode/deepseek-v4.1-flash-ultra-fast",
+        "opencode/gemini-3.5-flash",
+        "opencode/gemini-3.5-flash-lite",
+        "opencode/gemini-3.6-flash",
+        "opencode/gemini-3.7-flash",
+        "opencode/gemini-3.8-flash",
+        "opencode/gemini-4-argon",
+        "opencode/gemini-4-carbon",
+        "opencode/gemini-4-hydrogen",
+        "opencode/gemini-4-neon",
+        "opencode/glm-5.3",
+        "opencode/glm-5.3-flash",
+        "opencode/gpt-5",
+        "opencode/gpt-5-codex",
+        "opencode/gpt-5-nano",
+        "opencode/gpt-5.1",
+        "opencode/gpt-5.1-codex",
+        "opencode/gpt-5.1-codex-max",
+        "opencode/gpt-5.1-codex-mini",
+        "opencode/gpt-5.2",
+        "opencode/gpt-5.2-codex",
+        "opencode/gpt-5.3-codex",
+        "opencode/gpt-5.3-codex-spark",
+        "opencode/gpt-5.4",
+        "opencode/gpt-5.4-mini",
+        "opencode/gpt-5.4-nano",
+        "opencode/gpt-5.4-pro",
+        "opencode/gpt-5.5",
+        "opencode/gpt-5.5-pro",
+        "opencode/gpt-5.6-luna",
+        "opencode/gpt-5.6-sol",
+        "opencode/gpt-5.6-terra",
+        "opencode/gpt-6-astra",
+        "opencode/gpt-6-luna",
+        "opencode/gpt-6-sol",
+        "opencode/gpt-6.1-sol",
+        "opencode/gpt-6.2-astra",
+        "opencode/gpt-6.2-sol",
+        "opencode/gpt-6.3-astra",
+        "opencode/grok-4.5",
+        "opencode/grok-4.6",
+        "opencode/grok-4.7",
+        "opencode/grok-build-0.1",
+        "opencode/hy4-flash-free",
+        "opencode/iceman-free",
+        "opencode/kimi-k3",
+        "opencode/kimi-k3.1-pro",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/minimax-m2.5",
+        "opencode/minimax-m2.7",
+        "opencode/minimax-m3",
+        "opencode/mistral-large-4",
+        "opencode/muse-ember-1.0",
+        "opencode/muse-ember-1.1-free",
+        "opencode/muse-spark-1.2",
+        "opencode/muse-spark-1.3",
+        "opencode/muse-wonder-1.0",
+        "opencode/nemotron-3.5-lightning-free",
+        "opencode/nemotron-3.5-super-vl-free",
+        "opencode/qwen3.5-plus",
+        "opencode/qwen3.6-plus",
+        "opencode/qwen3.8-flash",
+        "opencode/qwen3.8-max",
+        "opencode/qwen3.8-omni-flash",
+        "opencode/subq-savant-1.4-free"
+      ]
+    }
+  },
+  "storageCleanup": {
+    "worktreeAfterDays": 30,
+    "worktreeOnMerge": true
+  },
+  "fastWorktreeCheckout": true,
+  "defaultAutoPull": true,
+  "defaultModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-opus-5-6",
+    "options": [
+      {
+        "id": "effort",
+        "value": "medium"
+      }
+    ]
+  },
+  "fallbackModelSelection": {
+    "instanceId": "codex",
+    "model": "gpt-6.2-sol",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "medium"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      },
+      {
+        "id": "cyberAccessProgram",
+        "value": "standard"
+      }
+    ]
+  },
+  "defaultRuntimeMode": "auto",
+  "projectSettingsOverrides": {
+    "302f69d3-4670-42a0-a79e-a60f7058937c": {
+      "defaultModelSelection": {
+        "instanceId": "codex",
+        "model": "gpt-6.2-sol"
+      }
+    },
+    "10684e4f-b1ae-4c26-842c-24fc393c5c0a": {
+      "defaultModelSelection": {
+        "instanceId": "codex",
+        "model": "gpt-6.2-sol"
+      }
+    },
+    "96c84346-dc68-4aa1-b1f3-775d84637610": {
+      "defaultModelSelection": {
+        "instanceId": "claudeAgent",
+        "model": "claude-opus-5-5"
+      },
+      "defaultThreadEnvMode": "local"
+    },
+    "a82c8709-2cbc-438e-b799-17c4da71b1d8": {
+      "defaultModelSelection": {
+        "instanceId": "codex",
+        "model": "gpt-6.2-sol"
+      }
+    },
+    "3dedebad-5192-4842-9d77-a350e17cf13a": {
+      "defaultThreadEnvMode": "local"
+    },
+    "9381c326-d25b-4c81-8308-4a7363e8505e": {
+      "defaultModelSelection": {
+        "instanceId": "opencode",
+        "model": "opencode/deepseek-v4.1-flash-free"
+      }
+    },
+    "mcp:8c92c335-6728-45cd-9e0b-03ec55597b53": {
+      "defaultModelSelection": {
+        "instanceId": "claudeAgent",
+        "model": "claude-opus-5-6",
+        "options": [
+          {
+            "id": "effort",
+            "value": "medium"
+          }
+        ]
+      }
+    }
+  },
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "enableAgentDeviceAccess": true,
+  "enableDeviceSupport": true,
+  "deviceOnboardingCompleted": true,
+  "githubStarPromptDismissed": true,
+  "sidebarAutoSettleAfterDays": 14,
+  "compactIdleThreads": true,
+  "idleCompaction": "beforeCacheExpires",
+  "autoResumeLimitedThreads": true,
+  "snoozePresets": [
+    {
+      "kind": "after",
+      "minutes": 30
+    },
+    {
+      "kind": "after",
+      "minutes": 60
+    },
+    {
+      "kind": "after",
+      "minutes": 180
+    },
+    {
+      "kind": "at",
+      "day": "today",
+      "time": "18:00"
+    },
+    {
+      "kind": "at",
+      "day": "tomorrow",
+      "time": "09:00"
+    },
+    {
+      "kind": "at",
+      "day": "monday",
+      "time": "09:00"
+    }
+  ],
+  "threadGroupsEnabled": true,
+  "backgroundCompactionEnabled": true,
+  "disabledAgentMcpServers": [
+    "mvst-stats"
+  ],
+  "sidebarAutoSettleOnMerge": false,
+  "defaultThreadEnvMode": "worktree",
+  "addProjectBaseDirectory": "/Users/berenar/mvst/repos",
+  "textGenerationModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-sonnet-5-6"
+  },
+  "threadTitleInstructions": "Keep titles to 3 words max. 1 verb + 1 or 2 words",
+  "branchNamePrefix": "feat",
+  "reviewGuidesEnabled": true,
+  "reviewGuideModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-fable-5-2"
+  },
+  "providerInstances": {
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "usageAccess": "allowed",
+      "config": {
+        "homePath": "/Users/berenar/.claude-mvst",
+        "binaryPath": "claude"
+      }
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "codex": {
+      "driver": "codex",
+      "usageAccess": "allowed"
+    },
+    "opencode": {
+      "driver": "opencode",
+      "displayName": "OpenCode",
+      "enabled": true,
+      "usageAccess": "allowed"
+    }
+  }
+}
