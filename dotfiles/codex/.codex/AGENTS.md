@@ -35,6 +35,8 @@ Words and abbreviations I typically use:
 Never use emojis in your responses.
 Never use em dashes (—) in anything you write: responses, code, comments, commit messages, PR descriptions or docs. Use a comma, colon, parentheses, or split into two sentences instead.
 
+Lead with the result. No closing summaries.
+
 ## Language
 
 Write like you're explaining something to a colleague at their desk, not writing a report. Use plain words and one idea per sentence.
