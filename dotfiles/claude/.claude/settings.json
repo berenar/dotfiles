@@ -19,9 +19,7 @@
     "anthropic-skills:computer-use": "off",
     "audit-lighthouse": "off",
     "diagnose": "off",
-    "home-assistant-best-practices": "off",
-    "post-compact": "off",
-    "prototype": "off"
+    "home-assistant-best-practices": "off"
   },
   "deniedMcpServers": [
     {
