@@ -14,8 +14,8 @@ Privacy: send nothing about the user to outside services beyond the tools named 
 ## 1. Scope
 
 - Default range is today (Europe/Madrid). Accept ranges like "since Monday" or "since 1st of december".
-- Load the tools with ToolSearch (`select:` the `mcp__claude_ai_MVST_OS__time_tracking_*` ones, then the source tools).
-- For each week in the range, call `mcp__claude_ai_MVST_OS__time_tracking_week` with `weekStartsOn` = Monday. Keep:
+- Load the time tracking tools of the MVST OS connector, then the source tools.
+- For each week in the range, get the time tracking week from MVST OS (`time_tracking_week`) with `weekStartsOn` = Monday. Keep:
   - existing entries (ids and all fields)
   - the project list with ids
   - `days[].expectedMinutes` and `days[].off` (holidays and off days)
@@ -48,7 +48,7 @@ Privacy: send nothing about the user to outside services beyond the tools named 
 
 Spawn one sonnet subagent per source, all in one message, `run_in_background: false`, read-only. Source recipes are in [references/sources.md](references/sources.md). Put the range and the recipe for that source in each brief.
 
-Sources: Google Calendar, Linear, GitHub, Slack, AI session history, and optionally Granola.
+Sources: Google Calendar, Linear, GitHub, Slack, AI session history, and the meeting notes connector if there is one.
 
 Each subagent returns a compact per-day list. Each item has:
 
@@ -63,7 +63,7 @@ If a tool is missing or needs auth, the subagent says so and the run continues. 
 
 Spawn one sonnet subagent. Give it all fetcher reports, the existing MVST OS entries, the project list and the schedule rules below. It must:
 
-- deduplicate (same meeting from calendar and Granola, same thread from T3 Code and Claude Code, same PR seen in GitHub, Linear and Slack)
+- deduplicate (same meeting from calendar and meeting notes, same thread from T3 Code and Claude Code, same PR seen in GitHub, Linear and Slack)
 - map each item to an MVST OS project id
 - link Linear issues with `time_tracking_search_issues`
 - propose a schedule per day

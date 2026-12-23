@@ -4,7 +4,7 @@ Each recipe is for one read-only sonnet subagent. All times are returned in Euro
 
 ## Google Calendar
 
-- Tool: `mcp__claude_ai_Google_Calendar__list_events`, primary calendar, timezone Europe/Madrid.
+- List the events with the Google Calendar connector: primary calendar, timezone Europe/Madrid.
 - Skip events the user declined.
 - Skip all-day events. Holidays and out-of-office (OOO) events are day-off info only, not work time.
 - Keep the response status (accepted, tentative, needs action).
@@ -13,7 +13,7 @@ Each recipe is for one read-only sonnet subagent. All times are returned in Euro
 
 ## Linear
 
-- Tools: `mcp__claude_ai_Linear__GetCurrentUser` for the user id, `mcp__claude_ai_Linear__ListIssues` (the `User` view, facet `assigned`, updated in range) and `mcp__claude_ai_Linear__RetrieveEntities` for the comments.
+- With the Linear connector, get my user id, then the issues assigned to me that changed in the range, then their comments.
 - Return issue identifier and id, title, state changes in range, and the user's comments (topic only).
 
 ## GitHub
@@ -28,7 +28,7 @@ Each recipe is for one read-only sonnet subagent. All times are returned in Euro
 
 ## Slack
 
-- Tool: `mcp__claude_ai_Slack__slack_search_public_and_private`.
+- Search public and private messages with the Slack connector.
 - Query `from:me` with `on:`, `after:` and `before:` dates.
 - Return messages per channel and time.
 - Never copy message content beyond a short topic.
@@ -66,8 +66,8 @@ Classification:
 - Classify by T3 project name and thread title too, not only by repo `cwd`.
 - Example: middleware work for a client was in a T3 project named "<client> Middleware proposal".
 
-## Granola (optional)
+## Meeting notes (optional)
 
-- Tool: `mcp__claude_ai_Granola__search_meetings`.
+- Use the meeting notes connector, if there is one. If not, skip this source.
 - Use it to find meetings that are not on the calendar.
 - Return title, time window and attendees count. No transcript content.
