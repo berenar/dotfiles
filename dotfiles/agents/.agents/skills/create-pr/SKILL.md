@@ -79,7 +79,7 @@ PR template (if any):
 
 Write for a reviewer who skims and doesn't know the internals of the change.
 
-- Plain words over jargon. If a technical term isn't needed to act on the PR, replace it with what actually happens: "the test waits on a spinner that is already gone from the page", not "deadlocks on a detached subtree". Terms to avoid unless essential: deadlock, race window, macrotask/microtask, vacuous, detached, structurally, idempotent, invariant.
+- Plain words over jargon. If a technical term isn't needed to act on the PR, replace it with what actually happens: "the test waits on a spinner that is already gone from the page", not "deadlocks on a detached subtree".
 - Short sentences, one idea each. Break dense cause-and-effect paragraphs into 2-4 bullets that read in order: what happens, then what that causes, then why it fails.
 - When library or framework internals matter, explain them in one plain sentence ("it remembers the element's parent and keeps checking if it still contains it - the answer stays yes forever"). Never narrate implementation code.
 - Scale the body to the change:
