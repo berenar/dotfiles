@@ -61,6 +61,7 @@ brew "stripe-cli"
 brew "terminal-notifier"
 brew "tmux"
 brew "trash", link: true
+brew "uv"
 brew "whisper-cpp"
 brew "yarn"
 brew "zlib"
