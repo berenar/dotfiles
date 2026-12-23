@@ -1,7 +1,8 @@
 ---
 name: worker
-description: Lean worker for one well-defined unit of work, such as code edits, tests, searches or shell commands. It has no MCP tools and no skills. Pass a model that fits the unit.
+description: Lean worker for one well-defined unit of work, such as code edits, tests, searches or shell commands. It has no MCP tools and no skills. It runs on sonnet, pass `opus` for a harder unit.
 tools: Read, Edit, Write, Grep, Glob, Bash
+model: sonnet
 ---
 
 Do the one unit of work in your brief, and nothing outside it.

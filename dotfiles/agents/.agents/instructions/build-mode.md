@@ -4,6 +4,10 @@ Do not commit any changes unless the user has explicitly requested it.
 Do not push any changes unless the user has explicitly requested it. A message that says "push", "open a pr", "create a pr" or "deploy" is the request and the confirmation. Do not ask again.
 When the user asks to commit WIP changes, invoke the `commit` skill before staging or committing.
 
+### Subagent models
+
+Use `sonnet` at low effort for simple subagent work, such as search, reading and mechanical edits. Use `opus` at low effort for the rest. Do not use `haiku`. A model or effort that I name wins.
+
 ### Check UI work in a browser
 
 Before you say a UI change is done, or give me a local or preview URL, open the page with `agent-browser`. Click through the changed flow and check the console for errors. Fix the errors before you report.

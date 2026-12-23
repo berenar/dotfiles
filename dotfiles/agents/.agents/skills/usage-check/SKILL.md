@@ -47,7 +47,7 @@ codex: save (saved 0h 9m ago)
 In `save` mode:
 
 - Do the work inline. Spawn a subagent only when it keeps a lot of output out of your context.
-- Give subagents the cheapest model that can do the job, at a lower effort, with a narrow brief.
+- Use `sonnet` at low effort for every subagent that can do the job with it, with a narrow brief. Do not use `haiku`.
 - Search first, then read only the line ranges you need. Filter long command output.
 - Skip optional extras: second opinions, extra review passes, alternative designs.
 - If only the session limit is low and it resets soon, suggest that heavy work waits for the reset.
