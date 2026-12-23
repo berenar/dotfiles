@@ -4,6 +4,10 @@
 
 If a Makefile exists, check `make help` and prefer Make. Fall back to package.json scripts.
 
+### Blocked links
+
+When you cannot get the content of a link (blocked, 403, login wall, captcha page or empty body), load the `agent-reach` skill and try its route for that site before you tell me that you cannot open it. If that also reports a block or a login, stop and tell me. Do not use it for private or signed-in pages (Linear, Notion, Slack, client previews), because it can send the URL to an outside reader service.
+
 ### Code Snippet Sharing
 
 Copy commands or snippets I’m likely to run manually unless you already applied them to a file. Always set `LANG=en_US.UTF-8` for both pbcopy and pbpaste.

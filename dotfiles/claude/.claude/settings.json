@@ -17,7 +17,6 @@
     "anthropic-skills:built-in-browser": "off",
     "anthropic-skills:chrome-browser": "off",
     "anthropic-skills:computer-use": "off",
-    "agent-reach": "off",
     "audit-lighthouse": "off",
     "diagnose": "off",
     "home-assistant-best-practices": "off",

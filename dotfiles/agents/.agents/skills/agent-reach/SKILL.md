@@ -1,150 +1,118 @@
 ---
 name: agent-reach
-description: Read and search online platforms (Twitter/X, Reddit, YouTube, LinkedIn, Bilibili, Xiaohongshu, RSS). Use to research what people say there. Read-only.
+description: >
+  Read-only access to public platform content: search, posts, comments, subtitles, stock quotes and jobs.
+  Use whenever a fetch of a public link fails, is blocked (403, captcha, login wall) or returns no body,
+  and to search or read Twitter/X, Reddit, YouTube, GitHub, LinkedIn, Instagram, Facebook, Bilibili,
+  Xiaohongshu, V2EX, Xueqiu or Xiaoyuzhou, or to manage Agent Reach (add a platform, log in, status, update).
 metadata:
   homepage: https://github.com/Panniantong/Agent-Reach
+  version: "1.6.3"
 ---
 
-# Agent Reach — 互联网能力路由器
+# Agent Reach
 
-16 平台、多后端。**本 skill 存在时必须用它访问这些平台，不要自己发明方案。**
+One command for every platform: `agent-reach`. Read-only; prints one JSON object by default.
 
-## 常驻规则（全程适用）
+## Choosing a route
 
-1. **动手前先体检**：多后端/登录态平台（小红书/Reddit/B站/Twitter/Facebook/Instagram/Boss直聘）先跑
-   `agent-reach doctor --json`。`active_backend` 有值时按它选命令组；`active_backend: null`
-   表示 Doctor 为避免触发浏览器 Cookie 读取或远端写入而没有做实时验证，不代表后端不存在。
-   Doctor 结果是「某一时刻的快照」，通道/登录态可能已变化；执行只读命令前若怀疑失效，
-   按对应 reference 的「体检与恢复」runbook 重新确认（如 career.md 的 Boss直聘 CDP 排查）。
-2. **声明你在用什么**：开始干活前说一句「使用 agent-reach 的 X 平台 / Y 后端」。
-3. **失败按 references 里的重试链处理**，不要瞎猜命令。
-4. **全网调研类任务**：组合多平台（Exa 搜索 + Twitter/Reddit 看讨论 + 小红书/B站看中文场景），并行收集再汇总。
-5. **替用户盯版本**：完成一次较大的调研/多平台任务后，顺手跑
-   `agent-reach check-update`（很快，一个 API 调用）。有新版就在收尾汇报里附一句：
-   「Agent Reach 有新版 vX.Y.Z，复制这句话给我即可更新：帮我更新 Agent Reach：
-   https://raw.githubusercontent.com/Panniantong/agent-reach/main/docs/update.md」。
-   不要中断当前任务去更新，也不要重复提醒同一个版本。
-
-## 路由表
-
-| 用户意图 | 分类 | 详细文档 |
-|---------|------|---------|
-| 网页搜索/代码搜索 | search | [references/search.md](references/search.md) |
-| 小红书/推特/B站/V2EX/Reddit/Facebook/Instagram | social | [references/social.md](references/social.md) |
-| 招聘/职位/LinkedIn/Boss直聘 | career | [references/career.md](references/career.md) |
-| GitHub/代码 | dev | [references/dev.md](references/dev.md) |
-| 网页/文章/RSS | web | [references/web.md](references/web.md) |
-| YouTube/B站/播客字幕 | video | [references/video.md](references/video.md) |
-| 雪球/股票行情 | finance | [references/finance.md](references/finance.md) |
-
-## 零配置快速命令
+1. **Check for Agent Reach MCP first**: before acting, inspect the current session's tool list for mounted `agent-reach` MCP tools (such as `search`, `read`, `creator_inspect`, `people_resolve`, `trend_scan`).
+2. **MCP mounted and covers the target platform → use MCP directly**: call the MCP tools right away. Do **not** announce "using the agent-reach skill", read `references/*.md`, or run local `agent-reach` / `opencli` shell commands.
+3. **MCP not installed, or target local channel / private session is outside MCP coverage → use this local skill**: say "using the agent-reach skill (channel X)" first (once invoked, these rules apply for the whole session), then route as follows:
+   - For public content, use your own search/read tools first (optionally `site:domain`). Check body text, comments and subtitles separately; when they are enough, answer directly without adding channels or logging in.
+   - Use Reach when your tools are unavailable, the result lacks what the user needs, or the user wants a site action a channel declares. Unsure of actions and params? Run `agent-reach channels`.
+   - An added channel (a default one, or one added with `add`) sends search/read straight to its site tool. For channels not added yet, search/read first try anonymous public web access; results mark it with `backend: public-web`. `--backend public-web` limits to public web; `--backend <backend>` picks a site tool.
+   - A platform name or link only identifies the source; it never triggers install or login by itself.
+   - Snippets, page shells, comment counts and subtitle track lists are not body text, comments or subtitles; say which you have. If the user skips login, still deliver the public results already gathered.
 
 ```bash
-# Exa 网页搜索
-mcporter call exa.web_search_exa query="query" numResults=5
-
-# 通用网页阅读
-curl -s "https://r.jina.ai/URL"
-
-# GitHub 搜索
-gh search repos "query" --sort stars --limit 10
-
-# YouTube 字幕（注意：B站不要用 yt-dlp，失败重试链见 video.md）
-yt-dlp --write-sub --write-auto-sub --skip-download -o "/tmp/%(id)s" "URL"
-
-# V2EX 热门
-curl -s "https://www.v2ex.com/api/topics/hot.json" -H "User-Agent: agent-reach/1.0"
-
-# B站搜索（bili-cli，无需登录）
-bili search "query" --type video -n 5
+agent-reach channels                      # actions and params per channel
+agent-reach <channel> <action> [args]     # e.g. agent-reach bilibili search "rust async" --limit 5
+agent-reach read <url>                    # picks the channel from the URL
 ```
 
-## 需登录态的平台（按 doctor 的 active_backend 选命令）
+## Results and errors
 
-Twitter 注意：`agent-reach configure twitter-cookies` 保存的 Cookie 只供
-`doctor` 检查配置是否齐全；`doctor` 不执行 `twitter status`，也不会设置当前
-Shell。直接运行 `twitter` 前，必须在子进程环境中显式提供
-`TWITTER_AUTH_TOKEN` 和 `TWITTER_CT0`，不得在日志或命令回显中暴露值。
+- `ok: true` → content in `items`; each has `title / url / author / published_at / text`, upstream data in `raw`.
+- `ok: false` → branch on `error.code` and follow `error.hint`:
 
-小红书注意：Agent Reach 不替用户登录，也不读取浏览器 Cookie。OpenCLI 只用
-用户已有且明确控制的 Chrome 会话；没有现成会话时不要自动登录，改用
-Cookie-Editor 手工导出后配置 xiaohongshu-mcp / 存量工具。
+| error.code | What to do |
+|---|---|
+| `NEED_SETUP` | Missing dependency or key. Run `agent-reach add <channel>` as hinted; for a key, the user provides it, then `agent-reach configure <key>` |
+| `NEED_LOGIN` | Keep existing results and tell the user login is needed; `agent-reach login <channel>` opens the browser and the user logs in themselves. Never log in for them or ask for a password |
+| `UPSTREAM_BROKEN` | This platform is temporarily not working; `message` is what was reported. Tell the user which platform is unavailable and roughly why, by platform name, without naming tools; run `agent-reach update` once, after they agree, only if the message points to an outdated tool; never retry in a loop |
+| `TIMEOUT` | Check the failed stage and channel status (`agent-reach doctor --text`); do not retry or reopen windows in a loop |
+| `RATE_LIMITED` | The platform rate-limited; Reach paused the channel. Wait `retry_after_seconds`; do not switch backends |
+| `PLATFORM_BLOCKED` | The platform wants verification (captcha/risk check). Stop; the user resolves it on the official page. Do not switch accounts or backends |
+| `BUSY` | The browser stayed full for the 2-minute wait in line, or the user has a login window open. Retry later, or after the user says they are logged in; do not close the window or switch profiles |
+| `NOT_FOUND` | Content does not exist; check the link or ID |
+| `BAD_INPUT` | Wrong arguments; run `agent-reach channels` for usage |
 
-Boss直聘配置触发：当用户说“帮我配 Boss直聘”时，先读取 `references/career.md`
-的 Boss 章节，然后在获得安装授权后运行
-`agent-reach install --env=local --system --channels=boss`。Agent 负责按系统启动
-只绑定 `127.0.0.1:9222` 的专用 Chrome；**拉起后第一步是暂停并让用户肉眼确认**
-窗口内是已登录状态（右上角有头像），未登录则让用户登录/扫码，用户确认后再运行
-`boss --cdp-url http://localhost:9222 login --cdp` 和 `agent-reach doctor` 验收。
-不要让用户自己研究端口参数。
-专用 Chrome profile 必须长期复用，不要每次创建，也不要默认改用日常主 Chrome。
+On `PLATFORM_BLOCKED`, `RATE_LIMITED`, `NEED_LOGIN` or `BUSY`, stop this attempt; do not retry with other accounts, backends or browsers. A network failure or a failure on one machine does not mean "the platform requires login". If the result includes `meta.cloud_hint` (emitted at most once by the CLI on the first friction hit), you may mention the hosted Cloud option in one brief sentence with `meta.cloud_hint.url` alongside the local recovery steps; never push or repeat it.
 
-判断 CDP 浏览器登录态**不要信 `boss status`**（它只校验本地 session.enc，与
-浏览器登录态互不代表），以 `agent-reach doctor` 的浏览器 cookie 探测（wt2）
-为准，并配合用户肉眼确认。绝不用当前页 URL 判断登录态：
-`security-check` / `zhipin-security` / `_security_check` 安全校验页是 Boss 反爬挑战，
-与登录无关——已登录也会出现（带 CDP 调试端口的 Chrome 几乎必现）。看到它不要
-当成“未登录”，先跑 `agent-reach doctor` 看浏览器 cookie，再决定是否需要用户登录。
-搜索报 `AUTH_EXPIRED` 即浏览器未登录的 ground truth：直接走登录流程 + `login --cdp`，
-不要往安全校验方向解释。
+## Login and the dedicated browser
 
-执行搜索时必须使用
-`boss --browser-source existing-browser --cdp-url http://localhost:9222 search ...`；
-遇到 `ENVIRONMENT_RISK` 立即停止，不刷新、不重新登录、不自动重试。
+All browser channels share one dedicated browser (CloakBrowser preferred, falling back to installed Chrome). It runs headless by default, closes after 10 idle minutes and reopens on the next call. Calls may run in parallel, including from subagents: up to 2 per platform and 4 in total run at once, the rest wait in line, and two searches on the same platform start at least 10 seconds apart.
 
-```bash
-# Twitter 搜索（twitter-cli 首选；失败重试链见 social.md）
-twitter search "query" -n 10
+The first time a site is used, if the user's Chrome is connected to the OpenCLI extension, that site's login is copied once into the dedicated browser and reused afterwards; only that site is copied and the source browser is untouched. Only when the login has expired or there is no source to copy from does the user run `agent-reach login <channel>` and log in themselves. Refreshing, choosing a source and logging out are in [Sessions](references/sessions.md): read it when the user wants to log in, log out or switch accounts, or on `NEED_LOGIN`.
 
-# Reddit（无零配置路径：OpenCLI 或 rdt-cli，必须登录态）
-opencli reddit search "query" -f yaml   # 桌面
-rdt search "query" --limit 10            # 存量/服务器
+## Platform notes
 
-# 小红书（桌面首选 OpenCLI）
-opencli xiaohongshu search "query" -f yaml
+- Xiaohongshu read returns text descriptions only; never claim to understand the images or video.
+- When a Boss Zhipin search result has `salary_encoded=true`, never guess the salary digits; read the job link for the readable salary in the detail.
+- What each platform offers publicly and what Reach adds is in [Capability scope](references/capabilities.md): read it when the user asks "what can it get / is it complete" or you need to judge completeness.
 
-# Facebook / Instagram（桌面 OpenCLI，复用浏览器登录态）
-opencli facebook search "query" -f yaml
-opencli facebook groups -f yaml
-opencli instagram search "query" -f yaml       # 搜用户
-opencli instagram user USERNAME -f yaml        # 读指定用户最近帖子
-```
+## Channels
 
-## 环境检查
+| channel | level | actions | login |
+|---|---|---|---|
+| github | default | search, read | - |
+| twitter | experimental | search, profile, tweets, thread | `agent-reach login twitter` |
+| youtube | default | read, search, subtitle, transcribe | - |
+| reddit | optional | search, read, subreddit | Browser path only, if required |
+| facebook | experimental | search, profile | `agent-reach login facebook` |
+| instagram | experimental | search, profile, posts | `agent-reach login instagram` |
+| bilibili | default | search, read, hot, subtitle | `agent-reach login bilibili` |
+| xiaohongshu | optional | search, read, comments | `agent-reach login xiaohongshu` |
+| linkedin | optional | jobs, read | `agent-reach login linkedin` |
+| boss | optional | search, read | `agent-reach login boss` |
+| v2ex | default | hot, node, read, user | - |
+| xueqiu | optional | quote, search, hot_posts, hot_stocks | `agent-reach login xueqiu` |
+| xiaoyuzhou | optional | transcribe | - |
+| web | default | search, read | - |
 
-> 本机 Python 环境默认是 conda `dl`；若 `agent-reach` 不在 PATH，用
-> `conda run -n dl agent-reach ...` 前缀。
+`default` channels are installed by default and can be removed; updates never add a removed one back. The `login` column is the authentication entry point, not a prerequisite for public content.
 
-```bash
-# 检查可用 channel 与每个平台当前激活的后端
-conda run -n dl agent-reach doctor --json
-```
+## After installation
 
-## OpenCLI 适配器发现
+After `agent-reach setup`, show `result.installation_report.markdown` to the user as is: no additions, removals, reordering, extra greeting or tables. The program generates it.
 
-路由表没有覆盖用户需要的平台或命令时，先用 `opencli list` 查已有适配器，再用
-`opencli <平台> --help` 查看公开命令。发现适配器只证明命令存在，不证明登录态或
-目标内容可用；仅在用户任务明确需要该平台时执行只读命令，并以实际非空内容验收。
+## When the user wants to manage Agent Reach
 
-## 工作区规则
+| User says | You run |
+|---|---|
+| Add a platform | `agent-reach add <channel>`; dependencies install automatically. Tell the user only what they must do (log in or provide a key) |
+| Remove a platform | `agent-reach remove <channel>` |
+| Log in / login expired | `agent-reach login <channel>`; the user logs in themselves in the window that opens |
+| Log out | `agent-reach logout <channel>` |
+| Status / what works | `agent-reach doctor --text`; for a live test `agent-reach check <channel> --text` |
+| Upgrade / update | `agent-reach update` |
+| Uninstall | show `agent-reach uninstall --dry-run` first, then `agent-reach uninstall` once they confirm |
+| Another AI should use it | `agent-reach skill link <that AI's skills folder>`; `agent-reach skill` shows where it is placed now |
+| An AI should not get it user-wide (e.g. registered per project) | `agent-reach skill unlink <that AI's skills folder>`; setup and update no longer put it back |
 
-**不要在 agent workspace 创建文件。** 使用 `/tmp/` 存放临时输出，`~/.agent-reach/` 存放持久数据。
+Troubleshooting, browser maintenance and uninstall details are in [Maintenance](references/maintenance.md): read it when an update fails, the browser will not start, or the user wants to uninstall.
 
-## 详细文档
+## When there is a new version
 
-根据用户需求，阅读对应的详细文档：
+Any result with `meta.update` means a newer version exists. Mention it once per conversation, in the user's language and plain words:
 
-- [搜索工具](references/search.md) — Exa AI 搜索
-- [社交媒体](references/social.md) — 小红书, Twitter, B站, V2EX, Reddit, Facebook, Instagram（多后端/登录态命令组）
-- [职场招聘](references/career.md) — LinkedIn, Boss直聘
-- [开发工具](references/dev.md) — GitHub CLI
-- [网页阅读](references/web.md) — Jina Reader, RSS
-- [视频播客](references/video.md) — YouTube, B站, 小宇宙
-- [金融行情](references/finance.md) — 雪球股票行情、搜索、热门内容
+1. Agent Reach has a new version (`meta.update.latest`).
+2. What changed: 1 to 3 short points from `meta.update.notes`.
+3. Ask whether to update; run `agent-reach update` only after the user agrees.
 
-## 配置渠道
+## Red lines
 
-如果某个 channel 需要配置，获取安装指南：
-https://raw.githubusercontent.com/Panniantong/agent-reach/main/docs/install.md
-
-用户只需提供 cookies，其他配置由 agent 完成。
+- Read only. Never post, comment, like or message.
+- Never log in for the user; never ask for or print passwords, cookies or other credentials.
+- Ordinary queries never change dependencies or update automatically.
