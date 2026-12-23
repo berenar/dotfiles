@@ -1,11 +1,11 @@
 ---
 name: write-as-me
-description: Write a message in my own voice, for me to send to other people. Use when I ask you to draft, write, reply to or send a Slack message, DM, PR body, GitHub or Linear comment, issue description, email or 1on1 notes, or say "what should I answer", "reply to X" or "draft the next message".
+description: Write a message in my own voice, for me to send to other people. Use when I ask you to draft, write, reply to or send a Slack message, DM, GitHub or Linear comment, issue description, email or 1on1 notes, or say "what should I answer", "reply to X" or "draft the next message".
 ---
 
 # Write as me
 
-Use these rules for text that I send as myself: Slack messages, PR bodies, issue comments, emails and 1on1 notes.
+Use these rules for text that I send as myself: Slack messages, issue comments, emails and 1on1 notes. For PR titles and bodies, use the `create-pr` skill.
 
 ## Before you write
 
