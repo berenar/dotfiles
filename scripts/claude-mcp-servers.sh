@@ -20,4 +20,10 @@ for config_dir in "${CLAUDE_CONFIG_DIRS[@]}"; do
     -e GOOGLE_APPLICATION_CREDENTIALS="$GCLOUD_DIR/analytics-mcp-credentials.json" \
     -e GOOGLE_CLOUD_PROJECT=bernat-analytics-mcp \
     -- "$(brew --prefix)/bin/pipx" run --spec "analytics-mcp==$ANALYTICS_MCP_VERSION" analytics-mcp
+
+  # The claude.ai Granola connector loads 5 full tool texts at every start.
+  # This entry loads them on demand. Log in once: claude mcp login granola
+  "$CLAUDE_BIN" mcp get granola >/dev/null 2>&1 ||
+    "$CLAUDE_BIN" mcp add-json granola --scope user \
+      '{"type":"http","url":"https://mcp.granola.ai/mcp","alwaysLoad":false}'
 done
