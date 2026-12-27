@@ -8,6 +8,8 @@ When the user asks to commit WIP changes, invoke the `commit` skill before stagi
 
 Use `sonnet` at low effort for simple subagent work, such as search, reading and mechanical edits. Use `opus` at low effort for the rest. Do not use `haiku`. A model or effort that I name wins.
 
+Use the `worker` agent for every subagent that needs no MCP tool and no skill. In Workflow scripts, pass it as `agent(prompt, { agentType: 'worker' })`. Use `general-purpose` only when the task needs an MCP tool or a skill.
+
 ### Check UI work in a browser
 
 Before you say a UI change is done, or give me a local or preview URL, open the page with `agent-browser`. Click through the changed flow and check the console for errors. Fix the errors before you report.
