@@ -57,6 +57,8 @@ Use `sonnet` at low effort for simple subagent work, such as search, reading and
 
 Use the `worker` agent for every subagent that needs no MCP tool and no skill. In Workflow scripts, pass it as `agent(prompt, { agentType: 'worker' })`. Use `general-purpose` only when the task needs an MCP tool or a skill.
 
+A subagent never runs a command, `sleep` or poll loop longer than 4 minutes. For a longer wait (CI, build, deploy, long tests) it ends its turn and says what to check. The main thread does the waiting.
+
 ### Check UI work in a browser
 
 Before you say a UI change is done, or give me a local or preview URL, open the page with `agent-browser`. Click through the changed flow and check the console for errors. Fix the errors before you report.
