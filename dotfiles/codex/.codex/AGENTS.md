@@ -76,6 +76,10 @@ Use the `worker` agent for every subagent that needs no MCP tool and no skill. I
 
 A subagent never runs a command, `sleep` or poll loop longer than 4 minutes. For a longer wait (CI, build, deploy, long tests) it ends its turn and says what to check. The main thread does the waiting.
 
+### Proof before "done"
+
+Before you say that something is done, run it or open it yourself. Show the proof: the output line, the status code or the screenshot. If you could not check it, say that in the first line.
+
 ### Check UI work in a browser
 
 Before you say a UI change is done, or give me a local or preview URL, open the page with `agent-browser`. Click through the changed flow and check the console for errors. Fix the errors before you report.
