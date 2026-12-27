@@ -47,9 +47,26 @@ Technical terms are fine when they're the actual name for something, like `mutex
 
 ## Build Mode
 
-Do not commit any changes unless the user has explicitly requested it.
-Do not push any changes unless the user has explicitly requested it. A message that says "push", "open a pr", "create a pr" or "deploy" is the request and the confirmation. Do not ask again.
-When the user asks to commit WIP changes, invoke the `commit` skill before staging or committing.
+### What my yes covers
+
+When I give you a task or approve a plan, do these without asking again:
+
+- Commit on the task branch, with the `commit` skill.
+- Push the branch once, when the work is ready. Each push starts CI.
+- Open a draft PR and fix the CI failures that your change caused.
+- Take the obvious next step when it can be undone.
+
+Always ask me first before you:
+
+- merge to main
+- change anything in production
+- delete data or files that you did not create
+- send a message to a person
+- spend money or change access
+
+A request that names one of these, such as "merge it" or "deploy", is the yes for that step. Do not ask again.
+Also ask when there is a real choice to make, and recommend one option. Say what you did in one line.
+A stricter rule in the AGENTS.md or CLAUDE.md of a repo wins.
 
 ### Subagent models
 

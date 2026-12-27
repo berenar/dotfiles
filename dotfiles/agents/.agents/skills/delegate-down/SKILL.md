@@ -20,7 +20,7 @@ Loading this skill turns on delegate mode for the current task, including its fo
 
 `worker` has only file tools and Bash, so it starts with much less context. It can use CLIs, such as `gh` and `agent-browser`. Use `general-purpose` only for a unit that needs MCP tools (Figma, Linear, `browse`) or a skill.
 
-Commit only when the user asked for commits. The orchestrator, or main when there is none, commits each unit with the `commit` skill. Push only after the merge step, and only if the user asked.
+The orchestrator, or main when there is none, commits each unit with the `commit` skill. Push only after the merge step. "What my yes covers" in the global instructions says what needs a yes.
 
 ## Models
 
@@ -42,4 +42,4 @@ Always pass `model` and `effort`. If a `sonnet` worker fails, use `opus`.
    - Don't return until every worker has reported. The final merge and check (for example a restack or a visual check) is the orchestrator's last step, not main's.
    - Don't ask the user again: pick the safest option and record it. Stop only a unit that needs the user, and keep the rest running.
    - If the orchestrator has no `Agent` tool, it returns the briefs and main dispatches them.
-5. Main: spot check the riskiest change, run the done check, and report what changed, the decisions taken and any stopped units. No commit or push unless the user asked for it.
+5. Main: spot check the riskiest change, run the done check, and report what changed, the decisions taken and any stopped units.

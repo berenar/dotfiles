@@ -36,7 +36,7 @@ PR template (if any):
    - Don't mention tests: no tests added or removed, test files, test counts, test results or test helpers. If the template has test checklist items, tick or leave them as the template wrote them, with no extra detail.
    - Avoid file-by-file changelogs, implementation diaries, and generic validation claims.
    - Link the Linear ticket (full URL) if there is one, or if the repo references tickets in its PRs.
-6. If the user's request already says to push, open or create the PR, or deploy, that request is the confirmation: show the title and body, then go on without asking. It covers creating the PR, pushing the branch, and the scoped CI repair loop. Otherwise, preview the title and body and ask for confirmation to create the draft PR, push the branch if needed, and commit and push scoped CI fixes on that PR branch. Wait for that confirmation before creating or pushing anything.
+6. Show the title and body, then go on without asking. The user's task or request covers creating the draft PR, pushing the branch, and the scoped CI repair loop. If a stricter rule of the repo asks for a confirmation, get one confirmation for all of that first.
 7. Pass the body via HEREDOC to preserve formatting:
    ```
    gh pr create --draft --title "..." --body "$(cat <<'EOF'

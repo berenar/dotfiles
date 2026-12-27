@@ -30,7 +30,6 @@ Staged changes:
    - Bad: `enhance authentication flow robustness`, `various improvements to error handling`
 6. Title max 100 characters. No description body unless the user explicitly asks for one.
 7. Show the commit plan: a numbered list of titles with one plain sentence each.
-   - If the user asks only to commit, wait for confirmation of the plan before committing.
-   - If committing is part of a larger requested workflow ("commit and push", "send a PR"), show the plan and go on. That request authorizes the commits it needs, and only for its related changes.
+   - Show the plan and go on, without waiting for a confirmation. Wait only if a stricter rule of the repo asks for it.
 8. Stage selectively for each commit and inspect `git diff --staged` before committing.
-9. Never push unless the user explicitly asks.
+9. This skill does not push. "What my yes covers" in the global instructions says when to push.
