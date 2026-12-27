@@ -4,6 +4,7 @@ set -euo pipefail
 CLAUDE_BIN="$HOME/.local/bin/claude"
 CLAUDE_CONFIG_DIRS=("$HOME/.claude-mvst")
 GCLOUD_DIR="$HOME/.config/gcloud"
+ANALYTICS_MCP_VERSION="1.1.1"
 
 register_user_mcp_server() {
   local name="$1"
@@ -18,5 +19,5 @@ for config_dir in "${CLAUDE_CONFIG_DIRS[@]}"; do
   register_user_mcp_server analytics-mcp \
     -e GOOGLE_APPLICATION_CREDENTIALS="$GCLOUD_DIR/analytics-mcp-credentials.json" \
     -e GOOGLE_CLOUD_PROJECT=bernat-analytics-mcp \
-    -- "$(brew --prefix)/bin/pipx" run analytics-mcp
+    -- "$(brew --prefix)/bin/pipx" run --spec "analytics-mcp==$ANALYTICS_MCP_VERSION" analytics-mcp
 done
