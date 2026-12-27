@@ -3,7 +3,8 @@
   "cleanupPeriodDays": 180,
   "env": {
     "CLAUDE_CODE_PLUGIN_DIRS": "~/dotfiles/dotfiles/claude/.claude/mods/context-usage",
-    "ENABLE_CODE_SECURITY_REVIEW": "0"
+    "ENABLE_CODE_SECURITY_REVIEW": "0",
+    "CLAUDE_ENV_FILE": "/Users/berenar/.agents/shell/agent-env.sh"
   },
   "attribution": {
     "commit": "",
