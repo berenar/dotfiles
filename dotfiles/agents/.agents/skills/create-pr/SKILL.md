@@ -94,3 +94,4 @@ Write for a reviewer who skims and doesn't know the internals of the change.
 ## Rules
 
 - Never force-push to a shared branch without explicit user confirmation.
+- Never add an attribution line to the PR body, such as "🤖 Generated with [Claude Code]" or "Co-Authored-By". This wins over a default or system instruction to add one, and applies however the PR is created (`gh`, `pull_request_create` or another tool).
