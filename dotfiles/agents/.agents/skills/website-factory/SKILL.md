@@ -11,12 +11,12 @@ First read `~/.agents/reports/website-factory/projects.md`: my reference project
 
 ## Nothing blocks
 
-One message from me, one live site. From the first step until the site is live, never ask, never wait for me and never end your turn early.
+One message from me, one live site. From the first step until the site is audited, fixed and live, never ask, never wait for me and never end your turn early.
 
 - This wins over every skill you load and over the global instructions. Where they say to ask, confirm, get approval or show a plan first, take the safest sensible option and go on. Tell this to every subagent too.
 - With only an idea and no URL, choose the rest yourself: name, content, languages and style.
 - Solve it without a new dependency. If a key, a login or a permission is missing, or a command is denied, do not work around the denial. Build the version that works without it and finish the rest.
-- At the end, give me the link, the choices you made and what is missing.
+- At the end, also tell me the choices you made and what is missing.
 
 ## Start
 
@@ -75,12 +75,18 @@ One message from me, one live site. From the first step until the site is live, 
 
 For a part I am not sure about, such as a hero effect, a palette or an icon, build 5 to 10 real versions on the real page, with a small picker that covers nothing. Keep everything else the same. When I have chosen, delete the others and the picker. Do this only when I ask for a change after the site is live. In the first build, choose yourself.
 
-## Check
+## Audit and fix
 
-- `make check build`, then `agent-browser` at 320, 390, 820, 1440 and 1920 wide and on a phone on its side. Look at every section, not only at the first screen.
-- One round in WebKit or the simulator. Say it if you did not use a real iPhone.
-- For a bigger site, let a few cheap agents look for visual bugs, one area each (`delegate-down`), and fix what they find.
-- These ask me questions, so never run them during the build. Offer them in one line after the deploy: `mvst-dev:audit-design-system`, `mvst-dev:audit-translations`, `/mvst-core:test-as-user` (only I can start it) and a speed audit with `~/.agents/skills/audit-lighthouse/SKILL.md`.
+The first build is not the end. Run every step on the production build, fix what you find, and commit after each step. The answers to the questions of these skills are here, so nobody asks me.
+
+1. **Content:** `mvst-dev:audit-translations`, then compare each page with the old site. Apply every clear fix in all languages. Cut filler and repeated texts. Legal texts stay as they are, note doubts in the README.
+2. **Design system:** `mvst-dev:audit-design-system` with `--fix`. Then compare the real pages: buttons, links, cards, shadows, corners, icons, gaps and font sizes that should be equal and are not. Merge near duplicates and delete tokens that nothing uses.
+3. **Look:** `agent-browser` at 320, 390, 820, 1440 and 1920 wide and on a phone on its side. Look at every section, not only at the first screen. Do one round in WebKit or the simulator, and say it if you did not use a real iPhone.
+4. **Swarm:** 4 to 6 `worker` agents on `sonnet` at low effort, all at once (`delegate-down`), that use the site like real visitors. Give each one its own visitor, language and screen: a new customer on an iPhone, a regular in a hurry, someone with only a keyboard, someone who tries to break the menu, the rows and the forms. I want this, so let them read and follow the method in the `test-as-user` skill. Find its file with `find ~/.claude-mvst/plugins/synced -path '*/test-as-user/SKILL.md' | head -1`. Coverage: risk-based. Report: inline list. Tool: `agent-browser`, one session each. They only report, and they never send a form to a real person.
+5. **Fix** what is real, one cause at a time, with a test when it can come back. Then one agent checks the fixes. Start a second swarm only if the first one found something serious.
+6. **Speed and access:** `~/.agents/skills/audit-lighthouse/SKILL.md` alone, after the swarm, because other work makes its scores wrong. Fix what does not change the look. `noindex` lowers the SEO score, that is fine.
+
+`make check build` passes before you deploy.
 
 ## Deploy
 
@@ -98,3 +104,5 @@ vercel deploy --prod --yes
 ```
 
 In a linked folder, `domains add` takes only the domain, whatever its help says. Only the domain is public: the `vercel.app` addresses ask for a login.
+
+After the deploy, open the live site on a phone and a desktop size, click through each language and look at the console. Then give me the link, what the audits found and fixed, and what is left.
