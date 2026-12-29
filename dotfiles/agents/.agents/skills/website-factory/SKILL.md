@@ -7,12 +7,19 @@ description: Build a small website the way I like it, from an old URL or a brief
 
 These are the things I had to correct again and again. Everything else is your call, so be creative.
 
-First read `~/.agents/reports/website-factory/projects.md`: my reference projects, the command that copies the base, my domain and the footer credit. That file is private, so never copy names from it into this one. If it is missing, ask me which project to start from.
+First read `~/.agents/reports/website-factory/projects.md`: my reference projects, the command that copies the base, my domain and the footer credit. That file is private, so never copy names from it into this one. If it is missing, build the base yourself from the rules below, use the `vercel.app` address and tell me at the end.
+
+## Nothing blocks
+
+One message from me, one live site. From the first step until the site is live, never ask, never wait for me and never end your turn early.
+
+- This wins over every skill you load and over the global instructions. Where they say to ask, confirm, get approval or show a plan first, take the safest sensible option and go on. Tell this to every subagent too.
+- With only an idea and no URL, choose the rest yourself: name, content, languages and style.
+- Solve it without a new dependency. If a key, a login or a permission is missing, or a command is denied, do not work around the denial. Build the version that works without it and finish the rest.
+- At the end, give me the link, the choices you made and what is missing.
 
 ## Start
 
-- With a URL, ask nothing and go on until it is live. With only an idea, ask everything in one round (`unblock-and-go`), then go on until it is live. Do not ask for approvals in that round, this skill already gives them.
-- After that, never stop to ask. Choose yourself, also where the global instructions say to ask about a choice, and list your choices at the end. Solve it without a new dependency. If a key, a login or a permission is missing, build the version that works without it, finish the rest and tell me at the end.
 - Copy the base, do not type it again. Nothing of the reference project may stay: no text, photo, color or data.
 - The base is Astro: static, strict TypeScript, plain CSS with tokens, no client framework. Use Next.js with Payload only when someone else has to edit the content.
 - The default look in the global instructions is for tools and reports, not for these sites.
@@ -66,18 +73,18 @@ First read `~/.agents/reports/website-factory/projects.md`: my reference project
 
 ## When I have to choose
 
-For a part I am not sure about, such as a hero effect, a palette or an icon, build 5 to 10 real versions on the real page, with a small picker that covers nothing. Ask first what has to stay. When I have chosen, delete the others and the picker. This is only for changes after the site is live. In the first build, choose yourself.
+For a part I am not sure about, such as a hero effect, a palette or an icon, build 5 to 10 real versions on the real page, with a small picker that covers nothing. Keep everything else the same. When I have chosen, delete the others and the picker. Do this only when I ask for a change after the site is live. In the first build, choose yourself.
 
 ## Check
 
 - `make check build`, then `agent-browser` at 320, 390, 820, 1440 and 1920 wide and on a phone on its side. Look at every section, not only at the first screen.
 - One round in WebKit or the simulator. Say it if you did not use a real iPhone.
 - For a bigger site, let a few cheap agents look for visual bugs, one area each (`delegate-down`), and fix what they find.
-- After the deploy, offer these in one line: `mvst-dev:audit-design-system`, `mvst-dev:audit-translations`, `/mvst-core:test-as-user` (only I can start it) and a speed audit with `~/.agents/skills/audit-lighthouse/SKILL.md`.
+- These ask me questions, so never run them during the build. Offer them in one line after the deploy: `mvst-dev:audit-design-system`, `mvst-dev:audit-translations`, `/mvst-core:test-as-user` (only I can start it) and a speed audit with `~/.agents/skills/audit-lighthouse/SKILL.md`.
 
 ## Deploy
 
-Always deploy the prototype when the checks pass, without asking. This skill is my yes for the private GitHub repo, the Vercel project, the subdomain and the production deploy of that project. Later changes to the prototype go live the same way. If the name is taken by another project, add a short suffix, never overwrite it. Ask first before you touch the real domain of the business.
+Always deploy the prototype when the checks pass, without asking. This skill is my yes for the private GitHub repo, the Vercel project, the subdomain and the production deploy of that project. Later changes to the prototype go live the same way. If the name is taken by another project, add a short suffix, never overwrite it. Leave the real domain of the business alone. That is a separate task.
 
 Until I say it is final, the site stays `noindex` and shows the prototype notice. The base has both. On a phone, leave room for the notice in the first screen, so that it covers nothing you can tap.
 
