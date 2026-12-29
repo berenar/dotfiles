@@ -11,7 +11,7 @@ First read `~/.agents/reports/website-factory/projects.md`: my reference project
 
 ## Start
 
-- With a URL, ask nothing and go to the end. With only an idea, ask everything in one round (`unblock-and-go`), then go to the end.
+- With a URL, ask nothing and go on until it is live. With only an idea, ask everything in one round (`unblock-and-go`), then go on until it is live.
 - Copy the base, do not type it again. Nothing of the reference project may stay: no text, photo, color or data.
 - The base is Astro: static, strict TypeScript, plain CSS with tokens, no client framework. Use Next.js with Payload only when someone else has to edit the content.
 - The default look in the global instructions is for tools and reports, not for these sites.
@@ -74,7 +74,9 @@ For a part I am not sure about, such as a hero effect, a palette or an icon, bui
 - For a bigger site, let a few cheap agents look for visual bugs, one area each (`delegate-down`), and fix what they find.
 - At the end, offer these in one line: `mvst-dev:audit-design-system`, `mvst-dev:audit-translations`, `/mvst-core:test-as-user` (only I can start it) and a speed audit with `~/.agents/skills/audit-lighthouse/SKILL.md`.
 
-## Deploy, when I asked for it
+## Deploy
+
+Always deploy the prototype when the checks pass, without asking. This skill is my yes for the private GitHub repo, the Vercel project, the subdomain and the production deploy of that project. Later changes to the prototype go live the same way. Ask first before you touch the real domain of the business.
 
 Until I say it is final, the site stays `noindex` and shows the prototype notice. The base has both. On a phone, leave room for the notice in the first screen, so that it covers nothing you can tap.
 
