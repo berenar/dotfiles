@@ -1,0 +1,20 @@
+{
+  "take": "staging",
+  "base": "https://staging.example.com",
+  "visible": ["demo@example.com"],
+  "video": {
+    "file": "demo",
+    "title": "Product name",
+    "subtitle": "What is new, on staging",
+    "address": "staging.example.com/login",
+    "titleFont": "Helvetica Neue",
+    "captionFont": "Helvetica Neue",
+    "fonts": {},
+    "colors": {
+      "background": "#2F3A34",
+      "frame": "#E8E5D5",
+      "text": "#FFFFFF",
+      "highlight": "#F17026"
+    }
+  }
+}
