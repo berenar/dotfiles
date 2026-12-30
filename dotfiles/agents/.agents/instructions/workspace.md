@@ -19,3 +19,5 @@ These paths are symlinks into `~/dotfiles/dotfiles/`. Edit and commit them there
 - `~/.agents` (instructions, skills, reports): `agents/.agents`
 - `~/.claude-mvst/CLAUDE.md`, `settings.json`, `skills`, `hooks`: `claude/.claude`
 - `~/.codex/AGENTS.md`: generated. After you change a file in `~/.agents/instructions`, run `~/dotfiles/scripts/build-codex-agents-md.sh`.
+
+If the home folder is not `/Users/berenar`, this is a remote T3 Code machine. There, `~/dotfiles` is a copy that updates itself from `main`: do not edit or commit it. The repo paths above do not apply there.

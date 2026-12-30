@@ -104,6 +104,19 @@ one-off `claude mcp add`. They live in `~/.claude-mvst/.claude.json`, which is
 not tracked. Keep credential and OAuth client files out of this repo (for
 example in `~/.config/gcloud/`) and only reference their paths.
 
+### Remote T3 Code machines
+
+Remote machines do not use `bootstrap.sh`. `scripts/agent-config-sync.sh` pulls `main` every 15 minutes with launchd, links the instructions, skills, agents and hooks, and writes `~/.claude/settings.json` with the home folder of that machine. A push to `main` is enough to update them. New threads use the new config.
+
+Install it once per machine. It needs no admin rights:
+
+```bash
+git clone https://github.com/berenar/dotfiles.git ~/dotfiles
+bash ~/dotfiles/scripts/agent-config-sync.sh install
+```
+
+`~/dotfiles` on these machines is a copy. Do not commit there: a local commit stops the updates. The log is `~/Library/Logs/agent-config-sync.log`.
+
 ---
 
 ## Git Conventions
