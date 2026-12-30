@@ -1,12 +1,12 @@
 #!/bin/bash
 # Keeps the agent config of a remote T3 Code machine equal to this repo.
 #   agent-config-sync.sh            pull main, then link the config
-#   agent-config-sync.sh install    the same, and repeat it every 15 minutes
+#   agent-config-sync.sh install    the same, and repeat it every hour
 # It needs no admin rights, Homebrew or stow. The main Mac uses bootstrap.sh.
 set -euo pipefail
 
 readonly LABEL="com.berenar.agent-config-sync"
-readonly INTERVAL_SECONDS=900
+readonly INTERVAL_SECONDS=3600
 readonly MAIN_MAC_HOME="/Users/berenar"
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"

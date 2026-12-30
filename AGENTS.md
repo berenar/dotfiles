@@ -106,7 +106,7 @@ example in `~/.config/gcloud/`) and only reference their paths.
 
 ### Remote T3 Code machines
 
-Remote machines do not use `bootstrap.sh`. `scripts/agent-config-sync.sh` pulls `main` every 15 minutes with launchd, links the instructions, skills, agents and hooks, and writes `~/.claude/settings.json` with the home folder of that machine. A push to `main` is enough to update them. New threads use the new config.
+Remote machines do not use `bootstrap.sh`. `scripts/agent-config-sync.sh` pulls `main` every hour with launchd, links the instructions, skills, agents and hooks, and writes `~/.claude/settings.json` with the home folder of that machine. A push to `main` is enough to update them. New threads use the new config.
 
 Install it once per machine. It needs no admin rights:
 
