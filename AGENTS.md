@@ -115,7 +115,7 @@ git clone https://github.com/berenar/dotfiles.git ~/dotfiles
 bash ~/dotfiles/scripts/agent-config-sync.sh install
 ```
 
-`~/dotfiles` on these machines is a copy. Do not commit there: a local commit stops the updates. The log is `~/Library/Logs/agent-config-sync.log`.
+`~/dotfiles` on these machines is a copy. Do not commit there: a local commit stops the updates. The log is `~/Library/Logs/agent-config-sync.log`. To apply a push right away, run `bash ~/dotfiles/scripts/agent-config-sync.sh` on that machine.
 
 ---
 
